@@ -1,12 +1,28 @@
 const modal=document.querySelector('dialog'), range=document.querySelector('.calc input');
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
- if(b.closest('.calc')) modal.querySelector('[name=subject]').value='Выезд за МКАД на '+range.value+' км';
+ const field=modal.querySelector('[name=subject]');
+ field.value=field.defaultValue;
+ if(b.closest('.calc')) field.value=estimate();
  modal.showModal();
 });
 modal.querySelector('.close').onclick=()=>modal.close();
 const menu=document.querySelector('#toggle');
 menu.onclick=()=>menu.setAttribute('aria-expanded',document.querySelector('#links').classList.toggle('show'));
-if(range)range.oninput=()=>document.querySelector('#cost').textContent=range.value+' км · '+range.value*40+' ₽';
+function estimate(){
+ const el=id=>document.getElementById(id);
+ const kind=el('kind'), qty=el('qty'), valid=qty.checkValidity();
+ const work=Number(kind.value)*Number(qty.value), travel=range.value*40;
+ el('km').textContent=range.value+' км';
+ el('work').textContent=valid?'Сборка по прайсу от '+work+' ₽':'Введите от 1 до 999 шт.';
+ el('travel').textContent='Выезд — '+travel+' ₽';
+ el('cost').textContent=valid?'Итого от '+(Math.max(work,2500)+travel).toLocaleString('ru-RU')+' ₽':'';
+ document.querySelector('.calc button').disabled=!valid;
+ return kind.selectedOptions[0].textContent+' × '+qty.value+', за МКАД '+range.value+' км';
+}
+if(range){
+ document.querySelector('.estimate').addEventListener('input',estimate);
+ estimate();
+}
 document.querySelectorAll('form[action*="admin-ajax"]').forEach(f=>f.onsubmit=async e=>{
  e.preventDefault();
  const b=f.querySelector('button'),o=f.querySelector('output');
@@ -34,4 +50,28 @@ function filterServices(group) {
 if (filters.length) {
     filters.forEach(button => button.onclick = () => filterServices(button.dataset.group));
     filterServices('all');
+}
+
+const photos = [...document.querySelectorAll('.gallery a')];
+if (photos.length) {
+ const viewer = document.createElement('dialog');
+ viewer.className = 'viewer';
+ viewer.setAttribute('aria-label','Фотографии проекта');
+ viewer.innerHTML = '<img alt=""><div><button>Назад</button><button>Закрыть</button><button>Далее</button></div>';
+ document.body.append(viewer);
+ let current = 0;
+ function show(index) {
+   current = (index + photos.length) % photos.length;
+   viewer.querySelector('img').src = photos[current].href;
+   viewer.querySelector('img').alt = photos[current].firstElementChild.alt;
+ }
+ photos.forEach((link,i)=>link.onclick=e=>{e.preventDefault();show(i);viewer.showModal()});
+ const [prev,close,next] = viewer.querySelectorAll('button');
+ prev.onclick=()=>show(current-1);
+ next.onclick=()=>show(current+1);
+ close.onclick=()=>viewer.close();
+ viewer.onkeydown=e=>{
+   if(e.key==='ArrowRight')next.click();
+   if(e.key==='ArrowLeft')prev.click();
+ };
 }

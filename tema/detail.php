@@ -2,7 +2,7 @@
 <section class="wrap detail">
 <nav aria-label="Хлебные крошки"><a href="<?=esc_url(home_url('/'))?>">Главная</a> / <a href="<?=sb_url($parent)?>"><?=$service?'Услуги':'Портфолио'?></a></nav>
 <div class="detail-body">
-<article><h1><?php the_title();?></h1><?php the_post_thumbnail('large'); the_content();?>
+<article><h1><?php the_title();?></h1><?php sb_cover(get_post(),true); the_content();?>
 <?php if($service):?><a href="<?=sb_url('prices')?>">Цены на сборку →</a><?php endif;?></article>
 <?php get_template_part('form'); ?>
 </div>

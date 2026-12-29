@@ -1,6 +1,6 @@
 <?php
 add_action('after_setup_theme',function(){add_theme_support('title-tag');add_theme_support('post-thumbnails');register_nav_menu('main','Главное меню');});
-add_action('wp_enqueue_scripts',function(){wp_enqueue_style('sb',get_stylesheet_uri());wp_enqueue_script('sb',get_theme_file_uri('app.js'),[],null,true);});
+add_action('wp_enqueue_scripts',function(){wp_enqueue_style('sb',get_stylesheet_uri(),[],filemtime(get_theme_file_path('style.css')));wp_enqueue_script('sb',get_theme_file_uri('app.js'),[],filemtime(get_theme_file_path('app.js')),true);});
 function sb_url($slug){return esc_url(get_permalink(get_page_by_path($slug)));}
 function sb_img($name){return esc_url(get_theme_file_uri("img/$name.png"));}
 function sb_cards($type, $count=-1) {
@@ -16,7 +16,7 @@ function sb_cards($type, $count=-1) {
         $groups = is_array($terms) ? wp_list_pluck($terms,'term_id') : [];
         ?>
         <a data-groups="<?=esc_attr(implode(' ',$groups))?>" href="<?=esc_url(get_permalink($item))?>">
-            <?=get_the_post_thumbnail($item,'medium')?>
+            <?php sb_cover($item); ?>
             <strong><?=esc_html(get_the_title($item))?></strong>
             <p><?=esc_html(wp_trim_words(strip_shortcodes($item->post_content),18))?></p>
             <span>Подробнее →</span>
@@ -24,4 +24,26 @@ function sb_cards($type, $count=-1) {
         <?php
     }
     echo '</div>';
+}
+
+function sb_photo($name) {
+    return esc_url(get_theme_file_uri("img/site/$name.webp"));
+}
+function sb_cover($item,$detail=false) {
+    $project=$item->post_type==='project';
+    if(has_post_thumbnail($item)){
+        echo get_the_post_thumbnail($item,'large');
+        if(!$detail || !$project) return;
+    }
+    $gallery=$project && $detail;
+    if($gallery) echo '<div class="gallery">';
+    for($i=0;$i<($gallery?3:1);$i++){
+        $key=$item->post_name.($project?"-$i":'');
+        if(!is_file(get_theme_file_path("img/site/$key.webp")))continue;
+        $url=sb_photo($key);
+        if($gallery) echo '<a href="'.$url.'">';
+        echo '<img loading="lazy" src="'.$url.'" alt="'.esc_attr($item->post_title.' — '.($i+1)).'">';
+        if($gallery) echo '</a>';
+    }
+    if($gallery) echo '</div>';
 }
