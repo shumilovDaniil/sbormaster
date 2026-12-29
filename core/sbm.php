@@ -26,3 +26,30 @@ function sb_lead(){
 }
 add_action('wp_ajax_nopriv_sb_lead','sb_lead');
 add_action('wp_ajax_sb_lead','sb_lead');
+
+add_action('init', function () {
+    register_taxonomy('sb_group', 'service', [
+        'label' => 'Разделы услуг',
+        'public' => false,
+        'show_ui' => true,
+        'show_admin_column' => true,
+        'show_in_rest' => true,
+        'hierarchical' => true,
+    ]);
+    if (get_option('sb_groups_v1') || !get_page_by_path('service-7', OBJECT, 'service')) return;
+    $groups = [
+        'Квартира' => [3,5,7,9,11],
+        'Организации' => [15,17,19],
+        'Офис' => [22,24],
+        'Учреждения' => [28,30,32,34,36],
+    ];
+    foreach ($groups as $name => $numbers) {
+        foreach ($numbers as $number) {
+            $item = get_page_by_path('service-'.$number, OBJECT, 'service');
+            if ($item && !has_term('', 'sb_group', $item)) {
+                if (is_wp_error(wp_set_object_terms($item->ID, $name, 'sb_group'))) return;
+            }
+        }
+    }
+    update_option('sb_groups_v1', 1);
+}, 20);

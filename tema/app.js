@@ -19,3 +19,19 @@ document.querySelectorAll('form[action*="admin-ajax"]').forEach(f=>f.onsubmit=as
  }catch{o.textContent='Ошибка отправки. Обновите страницу и повторите.'}
  finally{b.disabled=false}
 });
+
+const filters = document.querySelectorAll('.filters button');
+const cards = document.querySelectorAll('.catalog .cards a');
+function filterServices(group) {
+    let count = 0;
+    for (const card of cards) {
+        card.hidden = group !== 'all' && !card.dataset.groups.split(' ').includes(group);
+        if (!card.hidden) count++;
+    }
+    filters.forEach(button => button.setAttribute('aria-pressed', button.dataset.group === group));
+    document.querySelector('#matches').textContent = 'Найдено услуг — ' + count;
+}
+if (filters.length) {
+    filters.forEach(button => button.onclick = () => filterServices(button.dataset.group));
+    filterServices('all');
+}

@@ -20,9 +20,8 @@ $copy=explode("\n\n",str_replace("\r",'',get_the_content()),2);?>
 <div class="pale"><section class="wrap split"><img src="<?=sb_img('pic0')?>" alt="Мастер за работой"><div><h2>Чем мы отличаемся от конкурентов</h2><p>С 2008 года собираем кухонную, офисную и корпусную мебель в Москве, Московской области и Санкт-Петербурге.</p><a href="<?=sb_url('about')?>">О компании →</a></div></section></div>
 <?php get_template_part('calculator');?>
 <section class="wrap"><h2>Наши работы</h2><?php sb_cards('project',3);?><h2>Услуги по сборке мебели</h2><?php sb_cards('service',3);?></section>
-<?php elseif(is_page('calculator')):get_template_part('calculator');else:?>
+<?php elseif(is_page('services')):get_template_part('services'); elseif(is_singular(['service','project'])):get_template_part('detail'); elseif(is_page('calculator')):get_template_part('calculator');else:?>
 <section class="wrap article"><a href="<?=esc_url(home_url('/'))?>">Главная /</a><h1><?php the_title();?></h1><?php the_post_thumbnail('large');the_content();
-if(is_page('services'))sb_cards('service');
 if(is_page('portfolio'))sb_cards('project');
 if(!is_page('policy')):?><button data-open>Оставить заявку</button><?php endif;?></section>
 <?php endif;endif;?></main>
