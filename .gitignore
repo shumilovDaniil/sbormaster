@@ -2,3 +2,5 @@ node_modules
 .local/
 tema/fonts/*.ttf
 tema/fonts/*.otf
+
+/site-qa-kit/
