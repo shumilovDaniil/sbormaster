@@ -1,0 +1,64 @@
+.price-top{--banner:url(img/site/rates.webp);padding-bottom:70px}
+.price-layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:40px;align-items:start}
+.price-layout aside{position:sticky;top:44px}
+.price-layout aside form,.rate-sheet{box-shadow:0 6px 36px #16192610}
+.price-layout aside p{max-width:250px;text-align:center;margin:24px auto;color:var(--green)}
+.price-layout h2{scroll-margin:50px 0;margin-top:64px}
+.price-layout h2:first-child{margin-top:0}
+.rate-sheet{margin:28px 0;border-radius:20px;overflow:hidden}
+.rate-sheet table{width:100%;border-collapse:collapse;font-size:17px}
+.rate-sheet caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.rate-sheet th,.rate-sheet td{padding:18px 26px;text-align:left;font-weight:400}
+.rate-sheet thead{background:#32695f;color:white}
+.rate-sheet td,.rate-sheet th:last-child{text-align:right;white-space:nowrap}
+.rate-sheet td a{color:var(--green);font-weight:600;text-decoration:underline;text-decoration-color:#b8d5d0;text-underline-offset:5px}
+.rate-sheet td a:hover{color:#ae5200}
+.rate-sheet tr:nth-child(even){background:#f8f8fa}
+.price-promo{padding:40px;background:linear-gradient(90deg,white,#fff9 60%,transparent),url(img/site/promo.webp) center/cover;border-radius:20px}
+.price-promo p{max-width:345px;margin-bottom:24px}
+.extra-rate,.warranty-link{display:flex;width:100%;gap:16px;justify-content:space-between;align-items:center;text-align:left;background:#f8f8fa;margin:12px 0;color:#191919}
+.extra-rate span{color:var(--green);min-width:120px}
+.warranty-link{padding:28px;border-radius:10px;background:var(--green);color:white;margin-top:40px}
+.pricing-notes>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.calc--page{background:#f8f8fa;color:#191919}
+.calc--page h1{text-align:center}
+.estimate [hidden]{display:none}
+.estimate .estimate__inputs,.estimate .estimate__item{display:grid;grid-template-columns:minmax(0,1fr);align-items:end}
+.estimate .estimate__item{grid-template-columns:minmax(0,1fr) 124px 38px;gap:10px}
+.estimate .estimate__item label,.estimate .estimate__inputs label{width:100%;min-width:0;font-size:15px;max-width:none}
+.estimate input,.estimate select,.estimate textarea{margin-top:8px;accent-color:var(--green)}
+.estimate .remove{margin-bottom:20px;background:#f8f8fa;color:#32695f;font-size:22px;padding:8px}
+.estimate button:disabled{opacity:.5;cursor:default}
+.estimate [data-add],.estimate [data-back]{color:#32695f;padding:8px 0;background:none;margin-bottom:12px;border:0}
+.estimate textarea{resize:vertical;display:block;width:100%;font:inherit;border:1px solid #ddd;border-radius:8px;padding:12px}
+.estimate aside{border-left:1px solid #e1e1eb;padding-left:28px;display:flex;flex-direction:column;gap:18px}
+.estimate aside>strong{font-size:20px;font-weight:500;max-width:190px}
+.estimate aside>p{font-size:14px;color:#686875;margin:0}
+.estimate__contact{padding:0;margin:auto;align-content:center}
+.estimate [data-total]{display:block;color:var(--green);font-size:24px;margin-top:auto}
+.estimate [data-breakdown] p{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.estimate [data-breakdown] b{color:#32695f;white-space:nowrap}
+@media(max-width:1000px){
+.price-layout{grid-template-columns:minmax(0,1fr)}
+.price-layout aside{position:static}
+.price-layout aside form{margin:auto}
+}
+@media(max-width:850px){
+.estimate aside{border:0;border-top:1px solid #eee;margin-top:24px;padding:24px 0 0}
+.pricing-notes>div{grid-template-columns:1fr;gap:0}
+}
+@media(max-width:600px){
+.estimate .estimate__inputs,.estimate .estimate__item{grid-template-columns:minmax(0,1fr) 44px;gap:0 10px}
+.estimate .estimate__inputs label,.estimate .estimate__item label:nth-child(-n+2){grid-column:1/-1}
+.estimate [data-breakdown] p{flex-wrap:wrap}
+.rate-sheet table{font-size:14px}
+.rate-sheet th,.rate-sheet td{padding:14px 10px}
+.rate-sheet th:first-child{overflow-wrap:anywhere}
+.price-promo{padding:20px;background-image:linear-gradient(#fffd,#fffd),url(img/site/promo.webp)}
+.extra-rate{align-items:flex-start;flex-direction:column}
+.calc h1,.calc h2,.price-layout h2{font-size:25px}
+}
+
+.estimate .estimate__item label:first-child{grid-column:1/-1;margin-bottom:0}
+.estimate .estimate__item+.estimate__item{border-top:1px solid #eee;padding-top:16px}
+.estimate .estimate__item select{min-width:0;text-overflow:ellipsis}

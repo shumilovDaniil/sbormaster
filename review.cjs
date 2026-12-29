@@ -16,9 +16,11 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict');
  assert.equal(n,width,slug+' overflow');
  }
  if(slug==='calculator'){
- await p.fill('#qty','5');await p.locator('#km + input').press('ArrowRight');
- assert.match((await p.innerText('#cost')).replace(/\s/g,''),/3290/);
- await p.click('.calc button'); console.log(await p.inputValue('dialog [name=subject]'));await p.keyboard.press('Escape');
+ await p.fill('[data-qty]','5');await p.locator('[data-km]').press('ArrowRight');
+ assert.match((await p.innerText('[data-total]')).replace(/\s/g,''),/3290/);
+ await p.click('[data-next]');
+ assert.equal(await p.isVisible('.estimate__contact'),true);
+ await p.click('[data-back]');
  }
  if(slug.startsWith('project/')){
  await p.click('.gallery a');await p.keyboard.press('ArrowRight');

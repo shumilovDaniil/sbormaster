@@ -13,6 +13,7 @@ function sb_seed(){
   if($slug=='home' && $id){update_option('page_on_front',$id);update_option('show_on_front','page');}
  }
 }
+require_once __DIR__.'/pricing.php';
 require_once __DIR__.'/leads.php';
 
 add_action('init', function () {
@@ -41,12 +42,3 @@ add_action('init', function () {
     }
     update_option('sb_groups_v1', 1);
 }, 20);
-
-function sb_rates() {
-    return [
-        'Офисный шкаф для документов'=>650, 'Офисный шкаф для одежды'=>600,
-        'Рабочий стол'=>250, 'Стол руководителя'=>700, 'Стол для переговоров'=>1200,
-        'Металлические стеллажи'=>500, 'Офисная тумба под стол'=>450,
-        'Офисная тумба под оргтехнику'=>550, 'Офисное кресло'=>250, 'Стулья для посетителей'=>150
-    ];
-}

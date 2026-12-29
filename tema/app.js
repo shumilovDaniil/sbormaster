@@ -1,29 +1,14 @@
-const modal=document.querySelector('dialog'), range=document.querySelector('.calc input');
+const modal=document.querySelector('dialog');
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
  const field=modal.querySelector('[name=subject]');
  field.value=b.dataset.question||field.defaultValue;
  modal.querySelector('output').textContent='';
- if(b.closest('.calc')) field.value=estimate();
+
  modal.showModal();
 });
 modal.querySelector('.close').onclick=()=>modal.close();
 const menu=document.querySelector('#toggle');
 menu.onclick=()=>menu.setAttribute('aria-expanded',document.querySelector('#links').classList.toggle('show'));
-function estimate(){
- const el=id=>document.getElementById(id);
- const kind=el('kind'), qty=el('qty'), valid=qty.checkValidity();
- const work=Number(kind.value)*Number(qty.value), travel=range.value*40;
- el('km').textContent=range.value+' км';
- el('work').textContent=valid?'Сборка по прайсу от '+work+' ₽':'Введите от 1 до 999 шт.';
- el('travel').textContent='Выезд — '+travel+' ₽';
- el('cost').textContent=valid?'Итого от '+(Math.max(work,2500)+travel).toLocaleString('ru-RU')+' ₽':'';
- document.querySelector('.calc button').disabled=!valid;
- return kind.selectedOptions[0].textContent+' × '+qty.value+', за МКАД '+range.value+' км';
-}
-if(range){
- document.querySelector('.estimate').addEventListener('input',estimate);
- estimate();
-}
 document.querySelectorAll('form[action*="admin-ajax"]').forEach(f=>f.onsubmit=async e=>{
  e.preventDefault();
  const b=f.querySelector('button[type=submit]'),o=f.querySelector('output');
@@ -34,7 +19,13 @@ document.querySelectorAll('form[action*="admin-ajax"]').forEach(f=>f.onsubmit=as
  if(!r.data)throw Error();
  o.toggleAttribute("data-error",!r.success);
  o.textContent=r.data;
- if(r.success)f.reset();
+ if(r.success){
+    if(f.matches('.estimate__contact')){
+       f.querySelector('[name=name]').value='';
+       f.querySelector('[name=phone]').value='';
+       f.querySelector('[name=agree]').checked=false;
+    }else f.reset();
+ }
  }catch{o.setAttribute("data-error","");o.textContent='Ошибка отправки. Обновите страницу и повторите.'}
  finally{b.disabled=false}
 });

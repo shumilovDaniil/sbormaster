@@ -112,4 +112,7 @@
 }
 .lead-form fieldset label{display:inline-flex;align-items:center;gap:7px;min-height:32px}
 .lead-form input[type=radio]{width:18px;height:18px;margin:0;padding:0}
-.pitch p,.pair h2,.pair p,.difference h2,.difference p,.pills li{font-family:Geometria,"Avenir Next Cyr",Arial,sans-serif}
+
+:root{--geo-text:SBGeo400,"Avenir Next Cyr",Arial,sans-serif;--geo-heading:SBGeo500,"Avenir Next Cyr",Arial,sans-serif}
+.pitch p,.pair p,.difference p,.story p,.company-copy p,.company-flow>p,.site-end a,.questions details p,.detail article p{font-family:var(--geo-text)}
+.pair h2,.difference h2,.company-flow h2,.company-copy h2,.questions summary,.pills li,.price-list h2{font-family:var(--geo-heading);font-weight:500}

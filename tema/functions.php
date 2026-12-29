@@ -62,3 +62,19 @@ function sb_project_photos($item){
 add_action('wp_enqueue_scripts',function(){
     wp_enqueue_style('sb-company',get_theme_file_uri('company.css'),['sb'],filemtime(get_theme_file_path('company.css')));
 });
+
+// Use distinct family aliases so an absent Regular never resolves to Medium.
+add_action('wp_enqueue_scripts',function(){
+    foreach(['regular'=>400,'medium'=>500] as $style=>$weight){
+        $path='fonts/geometria_'.$style.'.otf';
+        $src='local("Geometria-'.ucfirst($style).'")';
+        if(is_file(get_theme_file_path($path))){
+            $src.=',url("'.esc_url_raw(get_theme_file_uri($path)).'") format("opentype")';
+        }
+        wp_add_inline_style('sb-company','@font-face{font-family:SBGeo'.$weight.';font-weight:'.$weight.';font-display:swap;src:'.$src.'}');
+    }
+},20);
+add_action('wp_enqueue_scripts',function(){
+    wp_enqueue_script('sb-estimate',get_theme_file_uri('estimate.js'),['sb'],filemtime(get_theme_file_path('estimate.js')),true);
+    wp_enqueue_style('sb-prices',get_theme_file_uri('pricing.css'),['sb-company'],filemtime(get_theme_file_path('pricing.css')));
+});

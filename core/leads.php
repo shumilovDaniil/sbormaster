@@ -12,7 +12,7 @@ function sb_request_field($key,$max,$multiline=false){
 
 function sb_lead(){
     if(!check_ajax_referer('sb_form','token',false))wp_send_json_error('Обновите страницу и повторите отправку',403);
-    $types=['callback'=>'Заявка','job'=>'Анкета','partner'=>'Предложение'];
+    $types=['callback'=>'Заявка','job'=>'Анкета','partner'=>'Предложение','estimate'=>'Расчёт'];
     $type=sb_request_field('request_type',16)?:'callback';
     if(!isset($types[$type]))wp_send_json_error('Неизвестный тип заявки',400);
     $number=sb_request_field('phone',30);
@@ -26,6 +26,13 @@ function sb_lead(){
     if($source && is_post_publicly_viewable($source))$lines[]='Страница: '.get_the_title($source);
     if($type==='callback'){
         $lines[]='Тема: '.sb_request_field('subject',200);
+    }elseif($type==='estimate'){
+        $name=sb_request_field('name',80);
+        $estimate=sb_estimate_lines(sb_request_field('order',3000));
+        if($name===''||!$estimate)wp_send_json_error('Проверьте имя и позиции расчёта',400);
+        $lines[]='Имя: '.$name;
+        $lines=array_merge($lines,$estimate);
+        $lines[]=sb_request_field('message',1500,true);
     }else{
         $name=sb_request_field('name',80);
         $message=sb_request_field('message',2000,true);

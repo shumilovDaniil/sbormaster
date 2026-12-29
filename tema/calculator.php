@@ -1,16 +1,61 @@
-<div class="calc"><section class="wrap">
-<h2>Рассчитайте сборку за 1 минуту</h2>
-<div class="estimate">
-<div><label>Удалённость от МКАД · <output id="km">0 км</output>
-<input type="range" min="0" max="150" value="0"></label>
-<label>Офисная мебель<select id="kind">
-<?php foreach(sb_rates() as $label=>$rate): ?>
-<option value="<?=$rate?>"><?=esc_html($label)?></option>
-<?php endforeach;?></select></label>
-<label>Количество<input id="qty" type="number" value="1" min="1" max="999" required></label></div>
-<div><strong>Предварительная стоимость</strong>
-<p id="work"></p><p id="travel"></p>
-<p>Минимальный заказ на сборку — 2 500 ₽. Выезд за МКАД — 40 ₽/км.</p>
-<output id="cost" aria-live="polite"></output>
-<button data-open>Уточнить стоимость</button></div>
-</div></section></div>
+<?php
+$rates=sb_pricing();
+$standalone=is_page('calculator');
+$heading=$standalone?'h1':'h2';
+?>
+<div class="calc <?=$standalone?'calc--page':''?>" data-calculator data-min="<?=intval($rates['minimum'])?>" data-travel="<?=intval($rates['travel'])?>">
+<section class="wrap">
+    <<?=$heading?>><?=$standalone?'Калькулятор сборки':'Рассчитайте сборку за 1 минуту'?></<?=$heading?>>
+    <div class="estimate">
+        <div class="estimate__settings">
+            <div class="estimate__inputs">
+                <label>Удалённость от МКАД · <output data-distance>0 км</output>
+                    <input type="range" min="0" max="150" value="0" data-km>
+                </label>
+            </div>
+            <div data-items></div>
+            <template>
+                <div class="estimate__item">
+                    <label>Тип услуги<select data-category>
+                        <?php foreach($rates['groups'] as $id=>$name):?>
+                            <option value="<?=esc_attr($id)?>"><?=esc_html($name)?></option>
+                        <?php endforeach;?>
+                    </select></label>
+                    <label>Вид мебели<select data-kind>
+                        <?php foreach($rates['items'] as $id=>[$group,$title,$rate]):?>
+                            <option value="<?=esc_attr($id)?>" data-group="<?=esc_attr($group)?>" data-rate="<?=esc_attr((string)$rate)?>"><?=esc_html($title)?></option>
+                        <?php endforeach;?>
+                    </select></label>
+                    <label>Количество<input data-qty type="number" value="1" min="1" max="999" required></label>
+                    <button type="button" class="remove" aria-label="Удалить позицию">×</button>
+                </div>
+            </template>
+            <button type="button" data-add>+ Добавить позицию</button>
+            <label>Детальное описание задачи
+                <textarea data-description maxlength="1500" rows="3" placeholder="Объём работ, сроки и пожелания"></textarea>
+            </label>
+        </div>
+        <form class="estimate__contact lead-form" action="<?=esc_url(admin_url('admin-ajax.php'))?>" method="post" hidden>
+            <input type="hidden" name="action" value="sb_lead">
+            <input type="hidden" name="request_type" value="estimate">
+            <input type="hidden" name="source_id" value="<?=absint(get_queried_object_id())?>">
+            <input type="hidden" name="token" value="<?=esc_attr(wp_create_nonce('sb_form'))?>">
+            <input type="hidden" name="order">
+            <input type="hidden" name="message">
+            <strong>Оформление заявки</strong>
+            <input name="name" autocomplete="name" placeholder="Имя" aria-label="Имя" maxlength="80" required>
+            <input type="tel" name="phone" autocomplete="tel" placeholder="Телефон" aria-label="Телефон" required maxlength="30">
+            <label><input type="checkbox" name="agree" value="1" required> Принимаю <a href="<?=sb_url('policy')?>">условия обработки данных</a></label>
+            <button type="submit">Отправить заявку</button>
+            <button type="button" data-back>Вернуться к расчёту</button>
+            <output role="status"></output>
+        </form>
+        <aside>
+            <strong>Предварительная стоимость</strong>
+            <div data-breakdown></div>
+            <p>Минимальный заказ на сборку — <?=intval($rates['minimum'])?> ₽. Выезд за МКАД — <?=intval($rates['travel'])?> ₽/км.</p>
+            <output data-total aria-live="polite"></output>
+            <button type="button" data-next>Перейти к оформлению</button>
+        </aside>
+    </div>
+</section></div>

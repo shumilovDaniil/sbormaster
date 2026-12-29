@@ -4,6 +4,7 @@
   },
   "scripts": {
     "start": "wp-playground-cli server --port=9411 --mount=./tema:/wordpress/wp-content/themes/sbormaster --mount=./core:/wordpress/wp-content/plugins/sbm --blueprint=blueprint.json --mount-before-install=./.local/database:/wordpress/wp-content/database --mount=./.local/uploads:/wordpress/wp-content/uploads",
-    "prestart": "node -e \"for(const dir of ['database','uploads'])require('fs').mkdirSync('.local/'+dir,{recursive:true})\""
+    "prestart": "node -e \"for(const dir of ['database','uploads'])require('fs').mkdirSync('.local/'+dir,{recursive:true})\"",
+    "fonts": "node scripts/fonts.cjs"
   }
 }
