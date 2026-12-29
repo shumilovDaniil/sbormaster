@@ -3,7 +3,7 @@ $kind=$args['kind'];
 $c=sb_contacts();
 get_template_part('parts/banner',null,$args+['overlap'=>true,'parent'=>$kind==='partners'?'':'about']);
 ?>
-<section class="feature">
+<section class="feature feature--<?=esc_attr($kind)?>">
     <div class="wrap">
         <div class="feature__row">
             <div class="feature__image">

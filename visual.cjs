@@ -82,6 +82,15 @@ const routes=['','calculator','prices','services','service/service-22','about','
    }
    if(slug==='project/project-2'){
     assert.equal(await page.locator('.gallery a:visible').count(),5);
+    const links=page.locator('.gallery a');
+    const photo=page.locator('dialog.viewer img');
+    await links.first().click();
+    await photo.evaluate(img=>img.decode());
+    assert.equal(await photo.evaluate(img=>img.src),await links.first().evaluate(a=>a.href));
+    await page.keyboard.press('ArrowRight');
+    await photo.evaluate(img=>img.decode());
+    assert.equal(await photo.evaluate(img=>img.src),await links.nth(1).evaluate(a=>a.href));
+    await page.keyboard.press('Escape');
     await page.click('.more-photos');
     assert.equal(await page.locator('.gallery a:visible').count(),10);
    }

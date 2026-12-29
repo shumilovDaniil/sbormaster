@@ -1,5 +1,5 @@
 <?php $lines=explode("\n\n",str_replace("\r",'',get_the_content()),3);
-get_template_part('parts/banner',null,['title'=>has_blocks()?get_the_title():$lines[0],'parent'=>'about','overlap'=>true]);?>
+get_template_part('parts/banner',null,['title'=>has_blocks()?get_the_title():$lines[0],'parent'=>'about','crumb'=>get_the_title(),'overlap'=>true]);?>
 <section class="wrap questions">
 <?php if(has_blocks()):the_content();else:?>
 <div class="questions-list">

@@ -69,13 +69,15 @@ if (photos.length) {
  const viewer = document.createElement('dialog');
  viewer.className = 'viewer';
  viewer.setAttribute('aria-label','Фотографии проекта');
- viewer.innerHTML = '<img alt=""><div><button>Назад</button><button>Закрыть</button><button>Далее</button></div>';
+ const image = new Image();
+ viewer.innerHTML = '<div><button>Назад</button><button>Закрыть</button><button>Далее</button></div>';
  document.body.append(viewer);
  let current = 0;
  function show(index) {
    current = (index + photos.length) % photos.length;
-   viewer.querySelector('img').src = photos[current].href;
-   viewer.querySelector('img').alt = photos[current].firstElementChild.alt;
+   image.src = photos[current].href;
+   image.alt = photos[current].firstElementChild.alt;
+   if (!image.parentNode) viewer.prepend(image);
  }
  photos.forEach((link,i)=>link.onclick=e=>{e.preventDefault();show(i);viewer.showModal()});
  const [prev,close,next] = viewer.querySelectorAll('button');
