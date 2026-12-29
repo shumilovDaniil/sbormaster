@@ -1,7 +1,7 @@
 <?php $p=$args['lines']; $sections=[];
 for($i=1;$i<=23;$i+=2)$sections[]=['title'=>$p[$i],'body'=>$p[$i+1]];?>
-<?php get_template_part('parts/banner',null,['title'=>$p[0],'compact'=>true]);?>
 <section class="wrap policy">
+    <h1><?=esc_html($p[0])?></h1>
     <div class="policy__layout">
         <aside aria-label="Содержание">
             <?php foreach($sections as $i=>$part):?>

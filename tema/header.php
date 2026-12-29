@@ -3,11 +3,11 @@
 <span><?=esc_html($c['hours'])?></span><span class="region"><?=esc_html($c['region'])?></span>
 <?php sb_contact_links();?></div></div>
 <header class="wrap row mast">
-<a href="<?=esc_url(home_url('/'))?>"><img width="197" height="89" src="<?=esc_url(get_theme_file_uri('img/logo-1208.svg'))?>" alt="SBORMASTER — главная"></a>
-<button id="toggle" aria-expanded="false" aria-controls="links">Меню</button>
+<a href="<?=esc_url(home_url('/'))?>"><picture><source media="(max-width:580px)" srcset="<?=esc_url(get_theme_file_uri('img/logo-1331.svg'))?>"><img width="197" height="89" src="<?=esc_url(get_theme_file_uri('img/logo-1208.svg'))?>" alt="SBORMASTER — главная"></picture></a>
+<button id="toggle" aria-expanded="false" aria-controls="links" aria-label="Меню"><span></span></button>
 <nav id="links" aria-label="Основное меню">
 <?php if(has_nav_menu('main')):wp_nav_menu(['theme_location'=>'main','depth'=>2]);else:
-foreach(['home'=>'Главная','services'=>'Услуги','prices'=>'Цены','calculator'=>'Калькулятор','partners'=>'Партнёрам','portfolio'=>'Портфолио','about'=>'О компании'] as $slug=>$name):?>
+foreach(['home'=>'Главная','services'=>'Услуги','prices'=>'Цены','calculator'=>'Калькулятор','partners'=>'Партнерам','portfolio'=>'Портфолио','about'=>'О компании'] as $slug=>$name):?>
 <div class="nav-item">
 <a href="<?=sb_url($slug)?>"><?=$name?></a>
 <?php if(in_array($slug,['services','about'])):?>
@@ -23,4 +23,4 @@ foreach(['contacts'=>'Контакты','jobs'=>'Вакансии','faq'=>'Ча�
 </div><?php endif;?></div>
 <?php endforeach;endif;?>
 </nav>
-<button data-open>Заказать сборщика</button></header>
+<button data-open>Вызвать сборщика</button></header>

@@ -41,7 +41,7 @@
                 ),photo('master'));
             case 'benefits':
                 return el('div',props,grid([0,1,2,3],i=>el('div',null,
-                    el('svg',{'aria-hidden':true,viewBox:'0 0 64 64'},el('path',{d:config.icons[i]})),text('benefit'+i))));
+                    el('img',{src:config.icons[i],alt:''}),text('benefit'+i))));
             case 'difference':
                 return el('div',props,el('div',null,photo('about'),text('badge','sb-edit-badge')),
                     el('div',null,heading('about_title'),text('about_text')));

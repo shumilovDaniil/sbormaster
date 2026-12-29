@@ -13,9 +13,9 @@ get_template_part('parts/banner',null,$args+['overlap'=>true,'parent'=>$kind==='
             <?php if($kind==='offers'):?>
                 <aside>
                     <h2><?=esc_html($args['side'])?></h2>
-                    <a href="<?=esc_url('https://yandex.ru/maps/?text='.rawurlencode('СборМастер '.$c['address']))?>" target="_blank" rel="noopener noreferrer">Найти компанию на Яндекс Картах ↗</a>
+                    <a href="<?=esc_url('https://yandex.ru/maps/?text='.rawurlencode('СборМастер '.$c['address']))?>" target="_blank" rel="noopener noreferrer"><img width="40" height="40" src="<?=sb_photo('yandex')?>" alt=""> Найти на Яндекс Картах ↗</a>
                 </aside>
-            <?php else:get_template_part('form');endif;?>
+            <?php else:get_template_part('form',null,['compact'=>true]);endif;?>
         </div>
     </div>
 </section>

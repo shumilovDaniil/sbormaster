@@ -2,8 +2,7 @@
 $item=get_post();
 $office=$item->post_name==='service-22';
 $title=$office && get_the_title()==='Офисная мебель'?'Сборка офисной мебели':get_the_title();
-$rates=['service-7'=>'kitchen','service-9'=>'closet','service-3'=>'sofa','service-5'=>'room','service-11'=>'wall','service-19'=>'rack'];
-$rate=$rates[$item->post_name]??null;
+$rate=sb_service_rate($item->post_name);
 
 get_template_part('parts/banner',null,['title'=>$title,'parent'=>'services','parentLabel'=>'Услуги','overlap'=>true]);?>
 <section class="wrap detail service-page">
@@ -13,6 +12,7 @@ get_template_part('parts/banner',null,['title'=>$title,'parent'=>'services','par
                 <img src="<?=sb_photo('questions')?>" alt="Офисная мебель">
             <?php else:sb_cover($item,true);endif;?>
         </div>
+        <button class="service-request" type="button" data-open data-question="<?=esc_attr($title)?>">Заказать сборку</button>
         <?php get_template_part('form',null,['subject'=>$title]);?>
     </div>
     <article>

@@ -3,6 +3,7 @@ function startCalculator(root) {
     const list=find('[data-items]');
     const form=find('.estimate__contact'), settings=find('.estimate__settings');
     const next=find('[data-next]'), add=find('[data-add]'), km=find('[data-km]');
+    const distanceBox=find('.estimate__inputs');
     const rates=[...find('template').content.querySelectorAll('[data-rate]')];
     const byId=new Map(rates.map(opt=>[opt.value,opt]));
     const money=value=>value.toLocaleString('ru-RU')+' ₽';
@@ -30,11 +31,14 @@ function startCalculator(root) {
     }
     function update(){
         const items={};
+        const first=list.firstElementChild;
+        if(first&&!first.contains(distanceBox))first.prepend(distanceBox);
+        km.style.setProperty('--progress',Number(km.value)/Number(km.max)*100+'%');
         const distance=Number(km.value);
         let valid=true;
         for(const row of list.children){
             const key=row.querySelector('[data-kind]').value;
-            const input=row.querySelector('input');
+            const input=row.querySelector('[data-qty]');
             row.querySelector('button').disabled=list.children.length===1;
             items[key]=(items[key]||0)+Number(input.value);
             if(!input.checkValidity()||items[key]>999)valid=false;
@@ -55,21 +59,26 @@ function startCalculator(root) {
             total.textContent='Укажите от 1 до 999 шт. каждого вида';
             return;
         }
+        const travel=distance*Number(root.dataset.travel);
+        line('Выезд за пределы МКАД',money(travel));
+        const detail=document.createElement('small');
+        detail.textContent=distance+' км × '+root.dataset.travel+' руб';
+        breakdown.append(detail);
         let work=0, negotiated=false;
         for(const [key,qty] of Object.entries(items)){
             const option=byId.get(key);
             const price=option.dataset.rate;
             if(!price)negotiated=true;
             work+=Number(price)*qty;
-            line(option.textContent+' × '+qty,price?money(Number(price)*qty):'Договорная');
+            line(option.textContent+(qty===1?'':' × '+qty),price?money(Number(price)*qty):'Договорная');
         }
-        const travel=distance*Number(root.dataset.travel);
-        line('Выезд · '+distance+' км',money(travel));
+
         total.textContent=negotiated?'Итого по согласованию':'Итого от '+money(Math.max(work,Number(root.dataset.min))+travel);
         form.elements.order.value=JSON.stringify({km:distance,items});
         form.elements.message.value=find('[data-description]').value;
     }
     function step(checkout){
+        root.classList.toggle('is-checkout',checkout);
         settings.hidden=checkout;
         form.hidden=!checkout;
         next.hidden=checkout;

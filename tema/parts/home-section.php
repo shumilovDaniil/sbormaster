@@ -9,6 +9,7 @@ if($variant==='hero'){
 <div class="pale">
 <section class="wrap split difference">
 <div class="portrait"><?php sb_home_image('about','Мастер за работой','',$home);?>
+<span class="experience">14+ лет опыта</span>
 <?php if($home['badge']):?><span><?=esc_html($home['badge'])?></span><?php endif;?></div>
 <div><h2><?=esc_html($home['about_title'])?></h2><?=wpautop(esc_html($home['about_text']))?></div>
 </section></div>
@@ -16,10 +17,13 @@ if($variant==='hero'){
 }elseif($variant==='works'){?>
 <div class="wrap showcase showcase--works">
 <h2><?=esc_html($home['works'])?></h2>
-<div class="examples">
+<div class="work-slider"><div class="examples">
 <?php foreach([1533,1536,1539] as $i):?>
 <a href="<?=sb_url('portfolio')?>"><?php sb_home_image('work'.$i,'','',$home);?><span><?=esc_html($home['caption'.$i])?></span></a>
 <?php endforeach;?>
+</div>
+<button type="button" aria-label="Предыдущая работа" data-shift="-1">‹</button>
+<button type="button" aria-label="Следующая работа" data-shift="1">›</button>
 </div>
 </div>
 <?php

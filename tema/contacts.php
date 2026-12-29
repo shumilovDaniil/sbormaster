@@ -34,7 +34,12 @@ function sb_contact_links(){
     $c=sb_contacts(); ?>
     <a class="phone" href="tel:<?=esc_attr(preg_replace('/[^+0-9]/','',$c['phone']))?>"><?=esc_html($c['phone'])?></a>
     <a class="email" href="mailto:<?=esc_attr($c['email'])?>"><?=esc_html($c['email'])?></a>
-    <?php foreach(['telegram'=>'Telegram','whatsapp'=>'WhatsApp'] as $key=>$label)if($c[$key]):?>
-    <a href="<?=esc_url($c[$key])?>"><img width="24" height="24" src="<?=sb_img($key)?>" alt="<?=$label?>"></a>
-    <?php endif;
+    <?php sb_social();
+}
+function sb_social($large=false){
+    $c=sb_contacts();
+    $size=$large?40:24;
+    foreach($large?['whatsapp'=>'WhatsApp','telegram'=>'Telegram']:['telegram'=>'Telegram','whatsapp'=>'WhatsApp'] as $key=>$label):?>
+    <a class="social-link" href="<?=esc_url($c[$key]?:'#demo-'.$key)?>" <?php if(!$c[$key]):?>data-demo="<?=$label?>" title="<?=$label?> · демоверсия"<?php endif;?>><img width="<?=$size?>" height="<?=$size?>" src="<?=sb_img($key)?>" alt="<?=$label?>"></a>
+    <?php endforeach;
 }

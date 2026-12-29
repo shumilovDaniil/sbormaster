@@ -33,7 +33,7 @@ get_template_part('parts/feature',null,[
 </div>
 <?php endif;
 if($partners):?>
-<section class="inquiry"><div class="wrap">
+<section class="inquiry partner-request"><div class="wrap">
     <h2>Есть деловое предложение?<br>Напишите нам</h2>
     <?php get_template_part('form',null,['type'=>'partner']);?>
 </div></section>

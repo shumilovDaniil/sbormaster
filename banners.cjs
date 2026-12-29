@@ -7,7 +7,7 @@ const {chromium}=require('playwright');
         page.setDefaultTimeout(60000);
         const base=process.env.SB_URL||'http://127.0.0.1:9411';
         const photos=['prices','services','portfolio','about','missing-test'];
-        const cases=[...photos,'service/service-22','project/project-2','faq','calculator','policy','contacts','warranty','jobs','offers','partners'];
+        const cases=[...photos,'service/service-22','project/project-2','faq','contacts','warranty','jobs','offers','partners'];
         for(const slug of cases){
             const r=await page.goto(base+'/'+slug+'/');
             assert.equal(r.status(),slug==='missing-test'?404:200);

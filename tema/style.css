@@ -40,13 +40,6 @@
 .viewer img{display:block;max-width:92vw;max-height:80vh;margin:auto}
 .viewer div{display:flex;justify-content:center;gap:12px;padding:8px}
 .viewer button{padding:8px 18px}
-.calc{background:linear-gradient(#19191955,#19191955),url(img/site/tools.webp) center/cover;text-align:left}
-.calc section.wrap{max-width:1020px}
-.estimate{display:grid;grid-template-columns:1.5fr 1fr;gap:36px;background:white;color:#191919;border-radius:20px;padding:36px}
-.estimate label{margin:0 0 16px;max-width:none}
-.estimate select{display:block;width:100%;padding:14px;background:white;border:1px solid #ddd;border-radius:8px;font:inherit}
-.estimate>div{min-width:0}
-.estimate>div+div{border-left:1px solid #ddd;padding-left:28px}
 #cost{display:block;color:var(--green);font-size:24px;margin:18px 0}
 .info h1{margin-top:32px}
 .price-list{margin:40px 0;max-width:950px}
@@ -55,8 +48,6 @@
 .price-list strong{white-space:nowrap;color:var(--green)}
 .cta{color:var(--green);font-weight:600}
 @media(max-width:850px){
-.estimate{display:block;padding:18px}
-.estimate>div+div{padding:16px 0 0;border:none;border-top:1px solid #ddd}
 .man{clip-path:none}
 .story{margin:36px auto}
 .price-list div{padding:12px 4px}
@@ -66,7 +57,6 @@
 .pitch h1{max-width:84%}
 .man{left:37%}
 }
-.benefits svg{display:block;width:68px;height:68px;stroke:#ff773d;stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round;margin:0 auto 28px}
 .benefits{padding-block:84px}
 @media(max-width:850px){.benefits{padding-block:40px}.benefits svg{width:48px;height:48px;margin-bottom:12px}}
 .cards strong,form strong{font-weight:600}

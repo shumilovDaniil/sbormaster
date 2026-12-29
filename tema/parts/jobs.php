@@ -12,12 +12,13 @@ get_template_part('parts/banner',null,['title'=>$p[0],'parent'=>'about','crumb'=
                 </div>
             <?php endforeach;?>
         </div>
+        <a class="job-apply" href="#job-form">Заполнить анкету</a>
     </div>
 </section>
 <?php get_template_part('parts/pair',null,[
     'title'=>$p[12],'body'=>$p[13],'picture'=>'jobs','caption'=>'Работа в СборМастер'
 ]);?>
-<section class="inquiry">
+<section class="inquiry" id="job-form">
     <div class="wrap">
         <h2>Заполните анкету</h2>
         <?php get_template_part('form',null,['type'=>'job']);?>

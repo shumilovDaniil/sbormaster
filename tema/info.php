@@ -8,26 +8,39 @@ get_template_part('parts/banner',null,[
 ?>
 <section class="wrap price-layout">
     <div>
-        <h2 id="home-prices"><?=esc_html($p[2])?></h2>
+        <section class="rate-group" id="home-prices">
+        <h2><?=esc_html($p[2])?></h2>
         <?php get_template_part('parts/rates',null,['group'=>'home','title'=>'Сборка мебели для дома']);?>
-        <h2 id="office-prices"><?=esc_html($p[3])?></h2>
+        </section>
+        <section class="rate-group" id="office-prices">
+        <h2><?=esc_html($p[3])?></h2>
         <p><?=esc_html($p[4])?></p>
         <?php get_template_part('parts/rates',null,['group'=>'office','title'=>'Сборка офисной мебели']);?>
+        </section>
         <div class="price-promo">
             <h2>У вас крупный проект?</h2>
-            <p>Оставьте заявку, чтобы обсудить объём работ и получить расчёт.</p>
+            <p>Вызовите нашего бесплатного оценщика, который поможет рассчитать стоимость для вашего проекта.</p>
             <button data-open data-question="Оценка крупного проекта">Заказать оценку</button>
         </div>
-        <h2 id="extra">Дополнительные работы</h2>
-        <p>Для расчёта укажите состав работ и модель техники.</p>
         <?php foreach([5,8,9] as $i):?>
-            <button class="extra-rate" id="extra-<?=$i?>" data-open data-question="<?=esc_attr($p[$i])?>"><?=esc_html($p[$i])?> <span>Уточнить цену →</span></button>
+            <section class="rate-group" id="extra-<?=$i?>">
+                <h2><?=esc_html($p[$i])?></h2>
+                <?php get_template_part('parts/quote-rates',null,['kitchen'=>$i===5,'title'=>$p[$i]]);?>
+            </section>
+            <?php if($i===5):?>
+                <a class="warranty-link" href="<?=sb_url('warranty')?>"><strong><?=esc_html($p[6])?></strong>
+                    <small>Вызовите нашего бесплатного оценщика, который поможет рассчитать стоимость для вашего проекта.</small>
+                    <span><?=esc_html($p[7])?></span></a>
+            <?php endif;?>
         <?php endforeach;?>
-        <a class="warranty-link" href="<?=sb_url('warranty')?>"><?=esc_html($p[6])?> →</a>
     </div>
-    <aside><?php get_template_part('form');?><p><?=esc_html($p[10])?></p></aside>
+    <aside><?php get_template_part('form',null,['compact'=>true]);?><p><?=esc_html($p[10])?></p></aside>
 </section>
-<?php get_template_part('calculator');?>
+<?php get_template_part('inquiry');?>
 <section class="wrap pricing-notes"><h2><?=esc_html($p[11])?></h2>
-    <div><p><?=esc_html($p[12])?></p><p><?=esc_html($p[13])?></p></div>
+    <div>
+        <?php foreach([$p[12],$p[13]] as $text):?>
+            <p><?=esc_html(preg_replace('/ +(?=Самым важным фактором|Например, для сборки|Сложность каждой детали|Наконец, еще одним|В целом, при расчете)/u',"\n\n",$text))?></p>
+        <?php endforeach;?>
+    </div>
 </section>

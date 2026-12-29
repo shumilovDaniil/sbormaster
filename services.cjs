@@ -22,6 +22,8 @@ const {chromium}=require('playwright');
         }
         await page.goto(base+'/services/');
         await verify('catalog');
+        assert.equal(await page.locator('.catalog h2:visible').count(),1);
+        await page.locator('[data-group="all"]').click();
         assert.equal(await page.locator('.catalog h2:visible').count(),4);
         await page.getByRole('button',{name:'Офисы',exact:true}).click();
         assert(new URL(page.url()).searchParams.has('group'));

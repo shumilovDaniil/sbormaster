@@ -15,11 +15,15 @@ document.querySelectorAll('form[action*="admin-ajax"]').forEach(f=>f.onsubmit=as
  if(b.disabled)return;
  b.disabled=true; o.textContent="Отправляем…"; o.removeAttribute("data-error");
  try{
- const r=await(await fetch(f.getAttribute('action'),{method:'POST',body:new FormData(f)})).json();
+ const data=new FormData(f);
+ const attachment=f.closest('[data-calculator]')?.querySelector('[type=file]')?.files[0];
+ if(attachment)data.append('project_pdf',attachment);
+ const r=await(await fetch(f.getAttribute('action'),{method:'POST',body:data})).json();
  if(!r.data)throw Error();
  o.toggleAttribute("data-error",!r.success);
  o.textContent=r.data;
  if(r.success){
+    (f.closest('[data-calculator]')||f).querySelector('.upload__clear')?.click();
     if(f.matches('.estimate__contact')){
        f.querySelector('[name=name]').value='';
        f.querySelector('[name=phone]').value='';
@@ -31,28 +35,33 @@ document.querySelectorAll('form[action*="admin-ajax"]').forEach(f=>f.onsubmit=as
 });
 
 const filters = document.querySelectorAll('.filters button');
-const cards = document.querySelectorAll('.catalog .cards a');
+const cards = document.querySelectorAll('.catalog .cards [data-groups]');
 function filterServices(group) {
     let count = 0;
     for (const card of cards) {
         card.hidden = group !== 'all' && !card.dataset.groups.split(' ').includes(group);
-        if (!card.hidden) count++;
+        if (!card.hidden && card.matches('a')) count++;
     }
-    document.querySelectorAll('.catalog .cards h2').forEach(title=>title.hidden=group!=='all');
+    document.querySelectorAll('.catalog .cards h2').forEach(title=>title.hidden=group!=='all'&&title.dataset.categoryId!==group);
     filters.forEach(button => button.setAttribute('aria-pressed', button.dataset.group === group));
     document.querySelector('#matches').textContent = 'Найдено услуг — ' + count;
 }
 if (filters.length) {
+    const narrow=matchMedia('(max-width:580px)');
+    let selected=new URLSearchParams(location.search).get('group');
+    function refresh(){
+        filterServices([...filters].some(b=>b.dataset.group===selected)?selected:narrow.matches?filters[0].dataset.group:'all');
+    }
+    narrow.addEventListener('change',refresh);
     filters.forEach(button => button.onclick = () => {
         const url=new URL(location.href);
         const group=button.dataset.group;
-        if(group==='all')url.searchParams.delete('group');
-        else url.searchParams.set('group',group);
+        selected=group;
+        url.searchParams.set('group',group);
         history.replaceState(history.state,'',url);
         filterServices(group);
     });
-    const initial=new URLSearchParams(location.search).get('group');
-    filterServices([...filters].some(b=>b.dataset.group===initial)?initial:'all');
+    refresh();
 }
 
 const photos = [...document.querySelectorAll('.gallery a')];
@@ -109,3 +118,57 @@ document.addEventListener('click',e=>{
  else if(!e.target.closest('.nav-item'))hideGroups();
 });
 matchMedia('(max-width:1200px)').addEventListener('change',hideMenu);
+
+document.querySelectorAll('a[data-demo]').forEach(link=>link.addEventListener('click',e=>{
+    e.preventDefault();
+    const box=document.createElement('dialog');
+    box.className='demo-message';
+    const message=document.createElement('p');
+    message.textContent=link.dataset.demo+' — демонстрационная ссылка. Переписка недоступна.';
+    const close=document.createElement('button');
+    close.textContent='Закрыть';
+    close.onclick=()=>box.close();
+    box.onclose=()=>box.remove();
+    box.append(message,close);
+    document.body.append(box);
+    box.showModal();
+}));
+
+document.querySelectorAll('.upload').forEach(box=>{
+    const field=box.querySelector('input'), clear=box.querySelector('button'), note=box.querySelector('small');
+    function reset(){
+        box.classList.remove('has-error');
+        field.value='';
+        clear.hidden=true;
+        clear.textContent='';
+        note.textContent='PDF до 2 МБ';
+    }
+    clear.onclick=reset;
+    field.onchange=()=>{
+        const file=field.files[0];
+        if(!file)return reset();
+        if(!/\.pdf$/i.test(file.name)||file.size>2*1024*1024){
+            reset();
+            box.classList.add('has-error');
+            note.textContent='Выберите PDF размером до 2 МБ';
+            return;
+        }
+        box.classList.remove('has-error');
+        clear.textContent=file.name+' ×';
+        clear.hidden=false;
+        note.textContent='';
+    };
+});
+
+document.querySelectorAll('.work-slider').forEach(slider=>{
+    const strip=slider.querySelector('.examples');
+    slider.querySelectorAll('[data-shift]').forEach(button=>button.onclick=()=>{
+        if(button.dataset.shift==='1')strip.append(strip.firstElementChild);
+        else strip.prepend(strip.lastElementChild);
+    });
+});
+const morePhotos=document.querySelector('.more-photos');
+if(morePhotos&&photos.length>5){
+    morePhotos.hidden=false;
+    morePhotos.onclick=()=>{morePhotos.hidden=true; photos[5].focus()};
+}

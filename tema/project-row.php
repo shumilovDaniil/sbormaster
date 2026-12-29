@@ -11,7 +11,9 @@ elseif(is_file(get_theme_file_path("img/site/$logo.webp"))):?>
 <h2><?=esc_html(get_the_title($item))?></h2>
 <small>Открыть проект →</small>
 </div>
+<div class="project-photos">
 <?php foreach(array_slice($args['images'],0,3) as $image):?>
 <img loading="lazy" src="<?=$image?>" alt="">
 <?php endforeach;?>
+</div>
 </a>

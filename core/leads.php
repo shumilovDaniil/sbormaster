@@ -1,6 +1,8 @@
 <?php
 defined('ABSPATH') || exit;
 
+require_once __DIR__.'/attachments.php';
+
 function sb_request_field($key,$max,$multiline=false){
     $raw=$_POST[$key]??'';
     if(!is_string($raw)) wp_send_json_error('Проверьте поля формы',400);
@@ -27,6 +29,8 @@ function sb_lead(){
     if($type==='callback'){
         $name=sb_request_field('name',80);
         if($name!=='')$lines[]='Имя: '.$name;
+        $message=sb_request_field('message',1500,true);
+        if($message!=='')$lines[]=$message;
         $lines[]='Тема: '.sb_request_field('subject',200);
     }elseif($type==='estimate'){
         $name=sb_request_field('name',80);
@@ -55,12 +59,17 @@ function sb_lead(){
     }
     $key='sb_'.wp_hash($_SERVER['REMOTE_ADDR']??'local');
     if(get_transient($key))wp_send_json_error('Повторите через минуту',429);
+    $brief=sb_uploaded_brief();
     $id=wp_insert_post(wp_slash([
         'post_type'=>'sb_lead','post_status'=>'private',
         'post_title'=>$types[$type].' '.current_time('mysql'),
+        'meta_input'=>$brief?['_sb_brief'=>$brief]:[],
         'post_content'=>implode("\n",$lines),
     ]),true);
     if(is_wp_error($id)||!$id)wp_send_json_error('Не удалось сохранить заявку',500);
+    if($brief && !metadata_exists('post',$id,'_sb_brief')){
+        wp_send_json_error('Заявка принята, но файл не сохранён. Свяжитесь с менеджером.',500);
+    }
     set_transient($key,1,60);
     wp_send_json_success($type==='partner'?'Предложение принято':($type==='job'?'Анкета принята':'Заявка принята'));
 }

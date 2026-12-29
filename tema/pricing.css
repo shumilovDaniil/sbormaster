@@ -15,53 +15,69 @@
 .rate-sheet tr:nth-child(even){background:#f8f8fa}
 .price-promo{padding:40px;background:linear-gradient(90deg,white,#fff9 60%,transparent),url(img/site/promo.webp) center/cover;border-radius:20px}
 .price-promo p{max-width:345px;margin-bottom:24px}
-.extra-rate,.warranty-link{display:flex;width:100%;gap:16px;justify-content:space-between;align-items:center;text-align:left;background:#f8f8fa;margin:12px 0;color:#191919}
-.extra-rate span{color:var(--green);min-width:120px}
+.warranty-link{display:flex;width:100%;gap:16px;justify-content:space-between;align-items:center;text-align:left;background:#f8f8fa;margin:12px 0;color:#191919}
 .warranty-link{padding:28px;border-radius:10px;background:var(--green);color:white;margin-top:40px}
 .pricing-notes>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
-.calc--page{background:none;color:#191919}
-.calc--page section.wrap{padding-top:0}
-.calc--page h1{text-align:center}
-.estimate [hidden]{display:none}
-.estimate .estimate__inputs,.estimate .estimate__item{display:grid;grid-template-columns:minmax(0,1fr);align-items:end}
-.estimate .estimate__item{grid-template-columns:minmax(0,1fr) 124px 38px;gap:10px}
-.estimate .estimate__item label,.estimate .estimate__inputs label{width:100%;min-width:0;font-size:15px;max-width:none}
-.estimate input,.estimate select,.estimate textarea{margin-top:8px;accent-color:var(--green)}
-.estimate .remove{margin-bottom:20px;background:#f8f8fa;color:#32695f;font-size:22px;padding:8px}
-.estimate button:disabled{opacity:.5;cursor:default}
-.estimate [data-add],.estimate [data-back]{color:#32695f;padding:8px 0;background:none;margin-bottom:12px;border:0}
-.estimate textarea{resize:vertical;display:block;width:100%;font:inherit;border:1px solid #ddd;border-radius:8px;padding:12px}
-.estimate aside{border-left:1px solid #e1e1eb;padding-left:28px;display:flex;flex-direction:column;gap:18px}
-.estimate aside>strong{font-size:20px;font-weight:500;max-width:190px}
-.estimate aside>p{font-size:14px;color:#686875;margin:0}
-.estimate__contact{padding:0;margin:auto;align-content:center}
-.estimate [data-total]{display:block;color:var(--green);font-size:24px;margin-top:auto}
-.estimate [data-breakdown] p{display:flex;justify-content:space-between;gap:12px;font-size:14px}
-.estimate [data-breakdown] b{color:#32695f;white-space:nowrap}
 @media(max-width:1000px){
 .price-layout{grid-template-columns:minmax(0,1fr)}
 .price-layout aside{position:static}
 .price-layout aside form{margin:auto}
 }
 @media(max-width:850px){
-.estimate aside{border:0;border-top:1px solid #eee;margin-top:24px;padding:24px 0 0}
 .pricing-notes>div{grid-template-columns:1fr;gap:0}
 }
 @media(max-width:600px){
-.estimate .estimate__inputs,.estimate .estimate__item{grid-template-columns:minmax(0,1fr) 44px;gap:0 10px}
-.estimate .estimate__inputs label,.estimate .estimate__item label:nth-child(-n+2){grid-column:1/-1}
-.estimate [data-breakdown] p{flex-wrap:wrap}
 .rate-sheet table{font-size:14px}
 .rate-sheet th,.rate-sheet td{padding:14px 10px}
 .rate-sheet th:first-child{overflow-wrap:anywhere}
 .price-promo{padding:20px;background-image:linear-gradient(#fffd,#fffd),url(img/site/promo.webp)}
-.extra-rate{align-items:flex-start;flex-direction:column}
-.calc h1,.calc h2,.price-layout h2{font-size:25px}
+.price-layout h2{font-size:24px;line-height:26px}
 }
 
-.estimate .estimate__item label:first-child{grid-column:1/-1;margin-bottom:0}
-.estimate .estimate__item+.estimate__item{border-top:1px solid #eee;padding-top:16px}
-.estimate .estimate__item select{min-width:0;text-overflow:ellipsis}
-.block-calculator{padding-top:48px}
 .wp-block-sbm-calculator h2{overflow-wrap:anywhere}
 .wp-block-sbm-calculator .estimate{overflow-wrap:normal}
+.rate-sheet td button{font:500 16px/22px "Avenir Next Cyr",Arial,sans-serif;background:none;color:var(--green);padding:10px 0}
+.rate-sheet td button:hover{text-decoration:underline}
+.rate-sheet th,.rate-sheet td{padding:10px 24px;height:64px;font-size:16px;line-height:24px}
+.rate-sheet thead th{height:67px}
+.rate-group h2{margin-bottom:40px}
+.rate-group p{margin:-20px 0 24px}
+.rate-sheet{margin:0}
+.rate-group,.price-promo,.warranty-link{margin:0 0 80px}
+.price-promo{min-height:300px;padding:30px}
+#extra-5 h2{max-width:440px}
+.warranty-link{background:#f8f8fa url(img/site/seal.webp) no-repeat right 8% center/auto 80%;padding:30px;flex-direction:column;align-items:flex-start;color:#191919;min-height:250px}
+.warranty-link small{display:none}
+.warranty-link strong{max-width:320px;font-size:36px;font-weight:500;line-height:40px}
+.warranty-link span{background:var(--accent);border-radius:10px;padding:16px 30px;color:white}
+section.wrap.price-layout{padding-bottom:20px}
+.pricing-notes h2{font-size:24px}
+@media(max-width:720px){
+.rate-group,.price-promo,.warranty-link{margin-bottom:30px}
+.rate-group h2{margin-bottom:30px}
+.price-promo{padding:30px 20px;min-height:355px}
+.price-layout .rate-sheet th,.price-layout .rate-sheet td{height:69px}
+.rate-sheet th,.rate-sheet td{font-size:14px;line-height:18px;padding:10px}
+.rate-sheet td button{font-size:14px}
+.warranty-link{padding:190px 15px 20px;background-size:150px auto;background-position:top 15px center;align-items:center;text-align:center}
+.warranty-link strong{font-size:24px;line-height:26px}
+.price-layout:has(.rate-group:target) .rate-group:not(:target),.price-layout:not(:has(.rate-group:target)) .rate-group:not(:first-child){display:none}
+.price-layout>div{display:flex;flex-direction:column;min-width:0}
+.warranty-link{order:1}
+.price-promo{order:2}
+.pricing-notes p{font-size:14px;line-height:21px}
+}
+@media(max-width:580px){
+/* The large-project offer follows the notes on the phone layout. */
+main:has(>.price-layout){display:flex;flex-direction:column}
+main>.price-layout,main>.price-layout>div{display:contents}
+main>.price-layout .rate-group{width:calc(100% - 30px);margin:30px auto 0}
+main>.price-layout .warranty-link small{display:block;font-size:16px;line-height:24px}
+main>.price-layout .warranty-link{order:0;padding:200px 20px 30px;gap:20px;margin:0}
+main>.price-layout .price-promo{order:1;margin:0;border-radius:0}
+main>.pricing-notes{padding:30px 0}
+.pricing-notes p{margin:0 0 50px}
+.pricing-notes p:last-child{margin:0}
+}
+
+@media(max-width:850px){.pricing-notes p{white-space:pre-line}}

@@ -3,7 +3,7 @@ $type=$args['type']??'callback';
 $job=$type==='job';
 $partner=$type==='partner';
 $extended=$job || $partner;
-$label=$job?'Отправить анкету':($partner?'Отправить предложение':'Оставить заявку');
+$label=$job?'Отправить анкету':($partner?'Отправить предложение':'Отправить заявку');
 ?>
 <form class="lead-form <?= $extended?'lead-form--wide':'' ?>" action="<?=esc_url(admin_url('admin-ajax.php'))?>" method="post">
     <input type="hidden" name="action" value="sb_lead">
@@ -13,11 +13,11 @@ $label=$job?'Отправить анкету':($partner?'Отправить пр
     <?php if($extended):?>
         <input name="name" autocomplete="name" placeholder="Имя" aria-label="Имя" maxlength="80" required>
     <?php else:?>
-        <strong>Рассчитаем стоимость сборки <span>за 5 минут</span></strong>
-        <?php if(isset($args['subject'])):?>
+        <strong>Рассчитаем стоимость<br>сборки <span>за 5 минут</span></strong>
+        <?php if(isset($args['subject']) || !empty($args['compact'])):?>
             <input name="name" autocomplete="name" placeholder="Имя" aria-label="Имя" maxlength="80">
         <?php endif;?>
-        <input type="<?=isset($args['subject'])?'hidden':'text'?>" name="subject" placeholder="Что собрать?" aria-label="Что собрать" maxlength="200" value="<?=is_singular(['service','project'])?esc_attr($args['subject']??get_the_title()):''?>">
+        <input type="<?=(isset($args['subject']) || !empty($args['compact']))?'hidden':'text'?>" name="subject" placeholder="Что собрать?" aria-label="Что собрать" maxlength="200" value="<?=esc_attr($args['subject']??(is_singular(['service','project'])?get_the_title():''))?>">
     <?php endif;?>
     <input type="tel" name="phone" autocomplete="tel" placeholder="Телефон" aria-label="Телефон" maxlength="30" required>
     <?php if($job):?>
@@ -34,6 +34,9 @@ $label=$job?'Отправить анкету':($partner?'Отправить пр
         </fieldset>
     <?php endif;?>
     <button type="submit"><?=$label?></button>
-    <label class="agreement"><input required name="agree" type="checkbox" value="1"> Принимаю <a href="<?=sb_url('policy')?>">условия обработки данных</a></label>
+    <label class="agreement"><input required name="agree" type="checkbox" value="1"> Соглашаюсь с условиями <a href="<?=sb_url('policy')?>">Пользовательского соглашения</a></label>
+    <?php if(!$extended):?>
+        <div class="form-social"><span>или написать самостоятельно</span><?php sb_social(true);?></div>
+    <?php endif;?>
     <output role="status" aria-live="polite"></output>
 </form>

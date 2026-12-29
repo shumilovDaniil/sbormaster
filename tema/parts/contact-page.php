@@ -21,9 +21,7 @@ get_template_part('parts/feature',null,['kind'=>'contacts','crumb'=>get_the_titl
             <a href="mailto:<?=esc_attr($c['email'])?>"><?=esc_html($c['email'])?></a>
         </div>
         <div><h3>Связаться с нами</h3>
-            <?php foreach(['telegram'=>'Telegram','whatsapp'=>'WhatsApp'] as $name=>$title)if($c[$name]):?>
-                <a class="messenger" href="<?=esc_url($c[$name])?>"><img width="28" height="28" src="<?=sb_img($name)?>" alt=""> <?=esc_html($title)?></a>
-            <?php endif;?>
+            <?php sb_social(true);?>
             <button type="button" data-open>Заказать звонок</button>
         </div>
     </div>

@@ -21,17 +21,30 @@ function sb_cards($type, $count=-1, $headings=[]) {
     echo '<div class="cards">';
     foreach($sections as $id=>$rows){
         if(!$rows)continue;
-        if($headings)echo '<h2>'.esc_html($headings[$id]??'Другие услуги').'</h2>';
-        foreach($rows as [$item,$groups]){
+        if($headings)echo '<h2 data-category-id="'.intval($id).'">'.esc_html($headings[$id]??'Другие услуги').'</h2>';
+        $group_name=$headings?get_term($id,'sb_group'):null;
+        $name=$group_name instanceof WP_Term?$group_name->name:'';
+        // Respect manual ordering, rearrange only the original demo sequence.
+        if($name==='Квартира' && array_map(fn($row)=>$row[0]->post_name,$rows)===
+            ['service-7','service-9','service-3','service-5','service-11']){
+            $rows=[$rows[2],$rows[0],$rows[1],$rows[4],$rows[3]];
+        }
+        foreach($rows as $offset=>[$item,$groups]){
+            if($name==='Квартира' && $offset===3) get_template_part('parts/catalog-promo',null,['group'=>$id,'moving'=>true]);
+            $rate=sb_service_rate($item->post_name);
             ?>
             <a data-groups="<?=esc_attr(implode(' ',$groups))?>" href="<?=esc_url(get_permalink($item))?>">
                 <?php sb_cover($item); ?>
+                <?php if($rate && $headings):?>
+                    <small>от <?=number_format(sb_pricing()['items'][$rate][2],0,',',' ')?> ₽</small>
+                <?php endif;?>
                 <strong><?=esc_html(get_the_title($item))?></strong>
                 <p><?=esc_html(wp_trim_words(strip_shortcodes($item->post_content),18))?></p>
                 <span>Подробнее →</span>
             </a>
             <?php
         }
+        if($name==='Офис') get_template_part('parts/catalog-promo',null,['group'=>$id,'moving'=>false]);
     }
     echo '</div>';
 }
@@ -104,3 +117,11 @@ function sb_service_terms(){
     return is_wp_error($terms)?[]:$terms;
 }
 require_once __DIR__.'/home-blocks.php';
+add_action('wp_enqueue_scripts',function(){
+    wp_enqueue_style('sb-layout',get_theme_file_uri('layout.css'),['sb-banner'],filemtime(get_theme_file_path('layout.css')));
+},30);
+
+function sb_service_rate($slug){
+    $rates=['service-7'=>'kitchen','service-9'=>'closet','service-3'=>'sofa','service-5'=>'room','service-11'=>'wall','service-19'=>'rack'];
+    return $rates[$slug]??null;
+}

@@ -25,10 +25,11 @@ for(const [group,n] of Object.entries({'Квартиры':5,'Организац�
 await p.locator('.cards a').first().click();
 assert.equal(await p.locator('.detail input[name=subject]').inputValue(),await p.innerText('h1'));
 assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),320);
-await p.fill('.detail [name=phone]','+7 000 000 0000');
-await p.check('.detail [name=agree]');
-await p.click('.detail form button');
-await p.waitForSelector('.detail form:has(button[type=submit]:enabled) output:not(:empty)',{timeout:30000});
-assert.equal(await p.innerText('.detail output'),'Заявка принята');
+await p.click('.service-request');
+await p.fill('dialog [name=phone]','+7 000 000 0000');
+await p.check('dialog [name=agree]');
+await p.click('dialog form button[type=submit]');
+await p.waitForSelector('dialog form:has(button[type=submit]:enabled) output:not(:empty)',{timeout:30000});
+assert.equal(await p.innerText('dialog output'),'Заявка принята');
 console.log('Catalog, filters, service and lead passed');
 }finally{await browser.close()}})()

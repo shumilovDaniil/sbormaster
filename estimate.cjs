@@ -25,6 +25,15 @@ const {chromium} = require('playwright');
         await page.fill('[data-description]','SB test mixed order');
         assert.equal(await total(),'Итогоот11990₽');
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),320);
+        const pdfPage=await browser.newPage();
+        await pdfPage.setContent('<p>Local test brief</p>');
+        const pdf=await pdfPage.pdf();
+        await pdfPage.close();
+        const upload=page.locator('.estimate input[type=file]');
+        await upload.setInputFiles({name:'brief.pdf',mimeType:'application/pdf',buffer:pdf});
+        await page.locator('.estimate .upload__clear').click();
+        assert.equal(await upload.inputValue(),'');
+        await upload.setInputFiles({name:'brief.pdf',mimeType:'application/pdf',buffer:pdf});
         await page.click('[data-next]');
         const form=page.locator('.estimate__contact');
         await form.locator('[name=name]').fill('Тест');
@@ -38,9 +47,14 @@ const {chromium} = require('playwright');
             const res=await page.request.post(url,{form:{...data,order:JSON.stringify({...order,...invalid})}});
             assert.equal(res.status(),400);
         }
+        const invalidPdf=await page.request.post(url,{multipart:{...data,project_pdf:{
+            name:'brief.pdf',mimeType:'application/pdf',buffer:Buffer.from('invalid')
+        }}});
+        assert.equal(invalidPdf.status(),400);
         await form.evaluate(f=>f.elements.order.value=JSON.stringify({...JSON.parse(f.elements.order.value),total:1}));
         await form.locator('button[type=submit]').click();
         await form.getByText('Заявка принята').waitFor();
+        assert.equal(await upload.inputValue(),'');
         console.log('Mixed estimate and server validation passed');
     }finally{await browser.close()}
 })();
