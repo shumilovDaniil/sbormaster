@@ -49,7 +49,8 @@ function filterServices(group) {
 }
 if (filters.length) {
     filters.forEach(button => button.onclick = () => filterServices(button.dataset.group));
-    filterServices('all');
+    const initial=new URLSearchParams(location.search).get('group');
+    filterServices([...filters].some(b=>b.dataset.group===initial)?initial:'all');
 }
 
 const photos = [...document.querySelectorAll('.gallery a')];

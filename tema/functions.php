@@ -48,3 +48,4 @@ function sb_cover($item,$detail=false) {
     if($gallery) echo '</div>';
 }
 require_once __DIR__.'/contacts.php';
+require_once __DIR__.'/home-settings.php';
