@@ -2,9 +2,9 @@
 <footer><div class="wrap site-end">
 <div><a href="<?=esc_url(home_url('/'))?>"><img width="276" height="53" src="<?=esc_url(get_theme_file_uri('img/logo-1331.svg'))?>" alt="SBORMASTER"></a>
 <p><?=esc_html($c['hours'])?><br><?=esc_html($c['region'])?></p>
-<small>© Sbormaster 2008–<?=esc_html(wp_date('Y'))?></small><br><a href="<?=sb_url('policy')?>">Политика конфиденциальности</a></div>
+<div class="legal"><small>© Sbormaster 2008–<?=esc_html(wp_date('Y'))?></small><br><a href="<?=sb_url('policy')?>">Политика конфиденциальности</a></div></div>
 <?php foreach(['Частным клиентам'=>[7,9,24,5,3],'Организациям'=>[22,34,17,19,32]] as $group=>$ids):?>
-<div><strong><?=$group?></strong>
+<div class="footer-services"><strong><?=$group?></strong>
 <?php foreach($ids as $id):
 $item=get_page_by_path('service-'.$id,OBJECT,'service');
 if($item && is_post_publicly_viewable($item)):?>

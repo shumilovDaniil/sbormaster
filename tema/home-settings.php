@@ -12,9 +12,10 @@ function sb_home_values(){
     }
     return $values;
 }
-function sb_home_image($key,$alt='',$class=''){
-    $id=sb_home_values()[$key];
+function sb_home_image($key,$alt='',$class='',$home=null){
+    $id=($home??sb_home_values())[$key];
     $attrs=['class'=>$class,'alt'=>$alt,'loading'=>$key==='master'?'eager':'lazy'];
+    if(!$alt && !$class)unset($attrs['alt']);
     $image=$id ? wp_get_attachment_image($id,'large',false,$attrs) : '';
     echo $image ?: sprintf('<img src="%s" loading="%s" alt="%s" class="%s">',sb_photo($key),$attrs['loading'],esc_attr($alt),esc_attr($class));
 }
@@ -48,7 +49,7 @@ add_action('admin_menu',function(){
 function sb_home_admin(){
     $data=sb_home_values(); ?>
     <div class="wrap"><h1>Главная страница</h1>
-    <?php settings_errors(); ?>
+    <?php settings_errors(); if(sb_home_controls()){echo "</div>";return;} ?>
     <p>Заголовок и вводный текст меняются в <a href="<?=esc_url(get_edit_post_link(get_option('page_on_front')))?>">редакторе страницы</a>. Для фотографий можно выбрать замену из медиатеки.</p>
     <form action="options.php" method="post">
     <?php settings_fields('sb_home_group');

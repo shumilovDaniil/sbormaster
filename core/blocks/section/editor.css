@@ -1,0 +1,31 @@
+.wp-block-sbm-home{max-width:1180px!important;width:96%}
+.sb-edit{box-sizing:border-box;padding:32px 24px;color:#191919;font:16px/1.45 "Avenir Next Cyr",Arial,sans-serif;container-type:inline-size}
+.sb-edit .sb-edit-text{display:block;width:100%;margin:8px 0;padding:0;background:transparent;color:inherit;font:inherit;line-height:1.45;resize:none;overflow-wrap:anywhere;border:0}
+.sb-edit .sb-edit-text:focus{outline:2px solid #65bdb2;outline-offset:3px;box-shadow:none}
+.sb-edit .sb-edit-heading{font-size:clamp(23px,3cqw,38px);font-weight:500;line-height:1.12;margin-bottom:20px}
+.sb-edit-grid,.sb-edit-hero,.sb-edit-difference,.sb-edit-team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));align-items:center;gap:24px}
+.sb-edit-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:14px}
+.sb-edit img{display:block;width:100%;height:auto;object-fit:cover;border-radius:14px}
+.sb-edit-photo{position:relative}
+.sb-edit-tools{position:absolute;inset:auto 6px 6px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;visibility:hidden}
+.sb-edit:is(.is-selected,:focus-within,:hover) .sb-edit-tools{visibility:visible}
+.sb-edit-tools button.components-button{background:white;border-radius:6px;color:#32695f;font-size:12px;padding:4px 8px;min-height:28px;height:auto}
+.sb-edit-hero{background:#32695f;color:white;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);padding-bottom:0}
+.sb-edit-hero>.sb-edit-photo{align-self:end}
+.sb-edit-hero .sb-edit-grid{margin:26px 0;gap:8px}
+.sb-edit-hero .sb-edit-grid>div{border-radius:10px;background:white;color:#191919;padding:8px;font-size:13px}
+.sb-edit-hero .sb-edit-grid img{aspect-ratio:1.6;border-radius:6px}
+.sb-edit .sb-edit-bold{font-size:15px;font-weight:600}
+.sb-edit-benefits .sb-edit-grid,.sb-edit-directions .sb-edit-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sb-edit-benefits,.sb-edit-works,.sb-edit-directions{text-align:center}
+.sb-edit-benefits svg{width:54px;height:54px;fill:none;stroke:#ff773d;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px}
+.sb-edit-difference{background:#f8f8fa}
+.sb-edit .sb-edit-badge{box-sizing:border-box;background:#32695f;text-align:center;padding:8px;border-radius:8px;color:white;font-size:14px}
+.sb-edit-works img{aspect-ratio:1.5}
+.sb-edit-directions img{aspect-ratio:1}
+.sb-edit-works .sb-edit-grid{color:#ae5200}
+@container(max-width:570px){
+.sb-edit .sb-edit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sb-edit-hero .sb-edit-grid,.sb-edit-works .sb-edit-grid{grid-template-columns:1fr}
+}
+@media(max-width:760px){.sb-edit-hero{grid-template-columns:1fr}}

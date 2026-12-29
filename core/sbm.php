@@ -9,7 +9,11 @@ add_action('init',function(){
 function sb_seed(){
  foreach(json_decode(file_get_contents(__DIR__.'/data.json'),true) as $i=>[$type,$slug,$title,$body]){
   if(get_page_by_path($slug,OBJECT,$type))continue;
-  $id=wp_insert_post(['post_type'=>$type,'post_name'=>$slug,'post_title'=>html_entity_decode($title),'post_content'=>html_entity_decode($body),'post_status'=>'publish','menu_order'=>$i]);
+  $content=html_entity_decode($body);
+  if($slug==='home' && function_exists('sb_home_plan')){
+      $content=sb_home_plan($content)?:$content;
+  }
+  $id=wp_insert_post(wp_slash(['post_type'=>$type,'post_name'=>$slug,'post_title'=>html_entity_decode($title),'post_content'=>$content,'post_status'=>'publish','menu_order'=>$i]));
   if($slug=='home' && $id){update_option('page_on_front',$id);update_option('show_on_front','page');}
  }
 }
@@ -50,4 +54,6 @@ add_filter('block_categories_all',function($categories){
 add_action('init',function(){
     register_block_type(__DIR__.'/blocks/calculator');
     register_block_type(__DIR__.'/blocks/banner');
+    register_block_type(__DIR__.'/blocks/home');
+    register_block_type(__DIR__.'/blocks/section');
 });

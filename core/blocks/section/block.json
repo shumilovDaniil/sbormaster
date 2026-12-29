@@ -1,0 +1,15 @@
+{
+    "apiVersion": 3,
+    "name": "sbm/section",
+    "title": "Секция СборМастер",
+    "icon": "layout",
+    "category": "sbm",
+    "attributes": {
+        "variant": {"type":"string","default":"benefits"},
+        "fields": {"type":"object","default":{}}
+    },
+    "supports": {"html":false},
+    "editorScript": "file:./editor.js",
+    "editorStyle": "file:./editor.css",
+    "render": "file:./render.php"
+}

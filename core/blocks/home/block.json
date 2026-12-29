@@ -1,0 +1,8 @@
+{
+    "apiVersion": 3,
+    "name": "sbm/home",
+    "title": "Главная СборМастер",
+    "icon": "admin-home",
+    "category": "sbm",
+    "supports": {"html": false, "multiple": false, "inserter": false}
+}

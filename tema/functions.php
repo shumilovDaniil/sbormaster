@@ -103,3 +103,4 @@ function sb_service_terms(){
     $terms=get_terms(['taxonomy'=>'sb_group','orderby'=>'term_id']);
     return is_wp_error($terms)?[]:$terms;
 }
+require_once __DIR__.'/home-blocks.php';

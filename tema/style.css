@@ -213,3 +213,31 @@ header.mast{height:75px}
 .project-detail .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .missing{min-height:500px}
 }
+.showcase--works{padding-top:70px}
+.showcase--directions{padding-bottom:70px}
+@media(max-width:850px){
+.showcase--works{padding-top:36px}
+.showcase--directions{padding-bottom:36px}
+}
+@media(max-width:580px){
+.home .showcase>h2,.home .difference h2,.home .story h2,.home .calc h2{font-size:24px;line-height:1.1;margin-bottom:20px}
+.home .directions{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.home .directions a{flex:0 0 min(250px,90%);min-height:226px;scroll-snap-align:start}
+.home .directions span{padding:15px;font-size:16px}
+.home .directions strong{margin-bottom:10px}
+.home .showcase--directions{padding-bottom:26px}
+.home .showcase .story{margin:30px auto;gap:20px}
+.home .showcase--works{padding-top:30px}
+.home .showcase,.home .difference{width:calc(100% - 30px)}
+.home .subtitle{font-size:18px;margin-bottom:30px}
+footer{padding:30px 0}
+footer .site-end{width:calc(100% - 30px);gap:22px;font-size:14px}
+.site-end>div:first-child{display:contents}
+.site-end .footer-services{display:none}
+.site-end .legal{order:3}
+.site-end>div:first-child p,.site-end .legal a,.site-end .reach p{margin:0}
+.site-end .reach p{margin:16px 0}
+.site-end .email{font-size:18px}
+.site-end .phone{margin-bottom:4px}
+.site-end .reach a:last-child{margin:0}
+}
