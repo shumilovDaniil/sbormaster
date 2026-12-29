@@ -455,7 +455,7 @@ section.wrap.pricing-notes{padding-bottom:93px}
 .service-page .pills{margin-bottom:24px}
 .service-page .pills li{padding-block:8px}
 }
-.home .tiles a:hover img,.home .tiles a:focus-visible img{background:var(--accent)}
+
 .home .tiles a:is(:hover,:focus-visible) strong{color:#ed7716}
 .story a.more{color:white;background:var(--accent)}
 @media(min-width:1101px){
@@ -466,3 +466,29 @@ section.wrap.pricing-notes{padding-bottom:93px}
 .work-slider button:last-of-type{right:-80px}
 }
 @media(max-width:580px){.home .hero{overflow:clip}}
+
+/* Furniture cutouts share a 180 × 110 crop in the original cards. */
+.home .tiles .tile-art{display:block;position:relative;overflow:hidden;height:110px;margin:0 -15px 14px}
+.home .tiles a:is(:hover,:focus-visible) .tile-art{background:var(--accent)}
+.home .tiles .tile-art img{position:absolute;margin:0;max-width:none;transform-origin:0 0;object-fit:cover}
+.home .tiles .tile-art img.piece-kitchen{left:-49px;top:-5px;width:209px;height:168px}
+.home .tiles .tile-art img.piece-sofa{left:-51px;top:17px;width:124px;height:84px;transform:rotate(-7.75deg)}
+.home .tiles .tile-art img.piece-wardrobe{left:67px;top:-6px;width:157px;height:118px;transform:rotate(9.17deg)}
+.home .tiles .tile-art img.piece-desk{left:-15px;top:-10px;width:118px;height:141px}
+.home .tiles .tile-art img.piece-chair{left:191px;top:26px;width:63px;height:75px;transform:rotate(15deg) scaleX(-1)}
+.home .tiles a{color:#91919b}
+.home .tiles strong{color:#191919}
+.home .pitch b{font-weight:700}
+@media(min-width:1414px){
+.stage form:after{width:132px;height:45px;right:-74px;top:-23px;transform-origin:0 0;transform:matrix(.474,.881,.881,-.474,0,0)}
+.home .calc:before{background:linear-gradient(#292b3655,#292b3655),url(img/site/tools.webp) left 41.9% / max(107.34%,1080px) auto no-repeat;background-color:#39393b}
+}
+@media(max-width:580px){
+.home .tiles .tile-art{margin-bottom:15px}
+.home .tiles{margin-right:-15px;width:calc(100% + 15px);padding-right:15px}
+.home .tiles a:first-child .tile-art{background:var(--accent)}
+.home .tiles a:first-child strong{color:#ed7716}
+.home .stage .man{transform:translateY(-3px)}
+.difference .portrait img{object-position:35.35% center}
+.benefits div img{padding:10px}
+}
