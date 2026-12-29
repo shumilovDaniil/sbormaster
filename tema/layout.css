@@ -99,12 +99,13 @@ footer{padding:40px 0 50px;min-height:335px}
 .difference h2,.story h2{font-family:"Avenir Next Cyr",Arial,sans-serif}
 .feature__row{align-items:end}
 @media(min-width:1201px){
-.difference h2{max-width:365px}
+.difference h2{max-width:346px}
 .home .pitch p{text-wrap:balance}
 }
 @media(min-width:1414px){
 .benefits{grid-template-columns:189px 251px 260px 211px;gap:0;justify-content:space-between}
-.home .pitch h1{max-width:520px}
+.home .pitch h1{max-width:633px;text-wrap:balance}
+.home .tiles img{margin-bottom:14px}
 }
 @media(max-width:580px){
 .home .pitch p{font-size:18px;line-height:24.7px;margin-bottom:29px}
