@@ -1,11 +1,9 @@
-<?php $service=is_singular('service'); $parent=$service?'services':'portfolio'; ?>
-<section class="wrap detail <?=$service?"":"project-detail"?>">
-<nav aria-label="Хлебные крошки"><a href="<?=esc_url(home_url('/'))?>">Главная</a> / <a href="<?=sb_url($parent)?>"><?=$service?'Услуги':'Портфолио'?></a></nav>
+<section class="wrap detail project-detail">
+<nav aria-label="Хлебные крошки"><a href="<?=esc_url(home_url('/'))?>">Главная</a> / <a href="<?=sb_url('portfolio')?>">Портфолио</a></nav>
 <div class="detail-body">
-<article><h1><?php the_title();?></h1><?php sb_cover(get_post(),true); the_content();?>
-<?php if($service):?><a href="<?=sb_url('prices')?>">Цены на сборку →</a><?php endif;?></article>
+<article><h1><?php the_title();?></h1><?php sb_cover(get_post(),true); the_content();?></article>
 <?php get_template_part('form'); ?>
 </div>
-<h2><?=$service?'Другие услуги':'Другие проекты'?></h2>
-<?php sb_cards(get_post_type(),3);?>
+<h2>Другие проекты</h2>
+<?php sb_cards('project',3);?>
 </section>

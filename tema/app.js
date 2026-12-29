@@ -38,11 +38,19 @@ function filterServices(group) {
         card.hidden = group !== 'all' && !card.dataset.groups.split(' ').includes(group);
         if (!card.hidden) count++;
     }
+    document.querySelectorAll('.catalog .cards h2').forEach(title=>title.hidden=group!=='all');
     filters.forEach(button => button.setAttribute('aria-pressed', button.dataset.group === group));
     document.querySelector('#matches').textContent = 'Найдено услуг — ' + count;
 }
 if (filters.length) {
-    filters.forEach(button => button.onclick = () => filterServices(button.dataset.group));
+    filters.forEach(button => button.onclick = () => {
+        const url=new URL(location.href);
+        const group=button.dataset.group;
+        if(group==='all')url.searchParams.delete('group');
+        else url.searchParams.set('group',group);
+        history.replaceState(history.state,'',url);
+        filterServices(group);
+    });
     const initial=new URLSearchParams(location.search).get('group');
     filterServices([...filters].some(b=>b.dataset.group===initial)?initial:'all');
 }

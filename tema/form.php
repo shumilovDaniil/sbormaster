@@ -14,7 +14,7 @@ $label=$job?'Отправить анкету':($partner?'Отправить пр
         <input name="name" autocomplete="name" placeholder="Имя" aria-label="Имя" maxlength="80" required>
     <?php else:?>
         <strong>Рассчитаем стоимость сборки за 5 минут</strong>
-        <input name="subject" placeholder="Что собрать?" aria-label="Что собрать" maxlength="200" value="<?=is_singular(['service','project'])?esc_attr(get_the_title()):''?>">
+        <input name="subject" placeholder="Что собрать?" aria-label="Что собрать" maxlength="200" value="<?=is_singular(['service','project'])?esc_attr($args['subject']??get_the_title()):''?>">
     <?php endif;?>
     <input type="tel" name="phone" autocomplete="tel" placeholder="Телефон" aria-label="Телефон" maxlength="30" required>
     <?php if($job):?>

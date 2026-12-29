@@ -3,25 +3,35 @@ add_action('after_setup_theme',function(){add_theme_support('title-tag');add_the
 add_action('wp_enqueue_scripts',function(){wp_enqueue_style('sb',get_stylesheet_uri(),[],filemtime(get_theme_file_path('style.css')));wp_enqueue_script('sb',get_theme_file_uri('app.js'),[],filemtime(get_theme_file_path('app.js')),true);});
 function sb_url($slug){return esc_url(get_permalink(get_page_by_path($slug)));}
 function sb_img($name){return esc_url(get_theme_file_uri("img/$name.png"));}
-function sb_cards($type, $count=-1) {
+function sb_cards($type, $count=-1, $headings=[]) {
     $items = get_posts([
         'post_type'=>$type, 'numberposts'=>$count,
         'post__not_in'=>is_singular($type)?[get_queried_object_id()]:[],
         'orderby'=>['menu_order'=>'ASC','title'=>'ASC']
     ]);
     if (!$items) { echo '<p>Раздел пока пуст.</p>'; return; }
+    // Assign each card one position in the full list and keep all filter memberships.
+    $sections=array_fill_keys(array_keys($headings),[]);
+    foreach($items as $item){
+        $terms=$type==='service'?get_the_terms($item,'sb_group'):[];
+        $groups=is_array($terms)?wp_list_pluck($terms,'term_id'):[];
+        $matches=array_intersect(array_keys($headings),$groups);
+        $sections[reset($matches)?:0][]=[$item,$groups];
+    }
     echo '<div class="cards">';
-    foreach ($items as $item) {
-        $terms = $type==='service' ? get_the_terms($item,'sb_group') : [];
-        $groups = is_array($terms) ? wp_list_pluck($terms,'term_id') : [];
-        ?>
-        <a data-groups="<?=esc_attr(implode(' ',$groups))?>" href="<?=esc_url(get_permalink($item))?>">
-            <?php sb_cover($item); ?>
-            <strong><?=esc_html(get_the_title($item))?></strong>
-            <p><?=esc_html(wp_trim_words(strip_shortcodes($item->post_content),18))?></p>
-            <span>Подробнее →</span>
-        </a>
-        <?php
+    foreach($sections as $id=>$rows){
+        if(!$rows)continue;
+        if($headings)echo '<h2>'.esc_html($headings[$id]??'Другие услуги').'</h2>';
+        foreach($rows as [$item,$groups]){
+            ?>
+            <a data-groups="<?=esc_attr(implode(' ',$groups))?>" href="<?=esc_url(get_permalink($item))?>">
+                <?php sb_cover($item); ?>
+                <strong><?=esc_html(get_the_title($item))?></strong>
+                <p><?=esc_html(wp_trim_words(strip_shortcodes($item->post_content),18))?></p>
+                <span>Подробнее →</span>
+            </a>
+            <?php
+        }
     }
     echo '</div>';
 }
@@ -77,4 +87,10 @@ add_action('wp_enqueue_scripts',function(){
 add_action('wp_enqueue_scripts',function(){
     wp_enqueue_script('sb-estimate',get_theme_file_uri('estimate.js'),['sb'],filemtime(get_theme_file_path('estimate.js')),true);
     wp_enqueue_style('sb-prices',get_theme_file_uri('pricing.css'),['sb-company'],filemtime(get_theme_file_path('pricing.css')));
+});
+
+add_action('wp_enqueue_scripts',function(){
+    if(is_page('services')||is_singular('service')){
+        wp_enqueue_style('sb-services',get_theme_file_uri('services.css'),['sb-prices'],filemtime(get_theme_file_path('services.css')));
+    }
 });

@@ -24,7 +24,9 @@ if(have_posts()){
         get_template_part('questions');
     }elseif(is_page('services')){
         get_template_part('services');
-    }elseif(is_singular(['service','project'])){
+    }elseif(is_singular('service')){
+        get_template_part('parts/service');
+    }elseif(is_singular('project')){
         get_template_part('detail');
     }elseif(is_page('calculator')){
         get_template_part('calculator');
