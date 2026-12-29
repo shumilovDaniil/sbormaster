@@ -19,7 +19,7 @@ if($variant==='hero'){
 <h2><?=esc_html($home['works'])?></h2>
 <div class="work-slider"><div class="examples">
 <?php foreach([1533,1536,1539] as $i):?>
-<a href="<?=sb_url('portfolio')?>"><?php sb_home_image('work'.$i,'','',$home);?><span><?=esc_html($home['caption'.$i])?></span></a>
+<a href="<?=sb_url('portfolio')?>"><span class="work-photo"><?php sb_home_image('work'.$i,'','',$home);?></span><span><?=esc_html($home['caption'.$i])?></span></a>
 <?php endforeach;?>
 </div>
 <button type="button" aria-label="Предыдущая работа" data-shift="-1">‹</button>
@@ -33,7 +33,8 @@ if($variant==='hero'){
 <div><h2><?=esc_html($home['story_title'])?></h2><?=wpautop(esc_html($home['story_text']))?>
 <a class="more" href="<?=sb_url('portfolio')?>">Портфолио</a></div>
 <div class="film"><?php sb_home_image('team','Мастера устанавливают мебель','',$home);?>
-<?php if(!empty($home['video'])):?><a href="<?=esc_url($home['video'])?>" aria-label="Смотреть видео о работе мастеров">▶</a><?php endif;?></div>
+<span class="film-title">Реализация проектов <b>под ключ</b></span>
+<?php if(!empty($home['video'])):?><a href="<?=esc_url($home['video'])?>" aria-label="Смотреть видео о работе мастеров">▶</a><?php else:?><span class="film-empty">Видео</span><?php endif;?></div>
 </div>
 </div>
 <?php
