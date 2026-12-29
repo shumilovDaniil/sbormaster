@@ -28,6 +28,9 @@ if(have_posts()){
         get_template_part('parts/service');
     }elseif(is_singular('project')){
         get_template_part('detail');
+    }elseif(is_page('calculator') && has_block('sbm/calculator')){
+        echo '<div class="wrap block-calculator"><h1>'.esc_html(get_the_title()).'</h1></div>';
+        the_content();
     }elseif(is_page('calculator')){
         get_template_part('calculator');
     }else{

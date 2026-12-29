@@ -62,3 +62,6 @@
 .estimate .estimate__item label:first-child{grid-column:1/-1;margin-bottom:0}
 .estimate .estimate__item+.estimate__item{border-top:1px solid #eee;padding-top:16px}
 .estimate .estimate__item select{min-width:0;text-overflow:ellipsis}
+.block-calculator{padding-top:48px}
+.wp-block-sbm-calculator h2{overflow-wrap:anywhere}
+.wp-block-sbm-calculator .estimate{overflow-wrap:normal}

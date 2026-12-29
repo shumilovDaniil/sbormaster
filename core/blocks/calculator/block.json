@@ -1,0 +1,15 @@
+{
+    "apiVersion": 3,
+    "name": "sbm/calculator",
+    "title": "Калькулятор сборки",
+    "category": "sbm",
+    "icon": "calculator",
+    "description": "Расчёт стоимости сборки мебели и выезда с отправкой заявки.",
+    "attributes": {
+        "heading": {"type": "string", "default": "Рассчитайте стоимость сборки"}
+    },
+    "supports": {"html": false},
+    "editorScript": "file:./editor.js",
+    "editorStyle": "file:./editor.css",
+    "render": "file:./render.php"
+}

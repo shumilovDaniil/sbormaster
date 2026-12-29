@@ -1,11 +1,12 @@
 <?php
 $rates=sb_pricing();
-$standalone=is_page('calculator');
+$standalone=is_page('calculator') && !isset($args['heading']);
+$title=$args['heading']??($standalone?'Калькулятор сборки':'Рассчитайте сборку за 1 минуту');
 $heading=$standalone?'h1':'h2';
 ?>
 <div class="calc <?=$standalone?'calc--page':''?>" data-calculator data-min="<?=intval($rates['minimum'])?>" data-travel="<?=intval($rates['travel'])?>">
 <section class="wrap">
-    <<?=$heading?>><?=$standalone?'Калькулятор сборки':'Рассчитайте сборку за 1 минуту'?></<?=$heading?>>
+    <?php if($title!==''):?><<?=$heading?>><?=esc_html($title)?></<?=$heading?>><?php endif;?>
     <div class="estimate">
         <div class="estimate__settings">
             <div class="estimate__inputs">

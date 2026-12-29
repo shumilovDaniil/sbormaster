@@ -42,3 +42,11 @@ add_action('init', function () {
     }
     update_option('sb_groups_v1', 1);
 }, 20);
+
+add_filter('block_categories_all',function($categories){
+    $categories[]=['slug'=>'sbm','title'=>'СборМастер'];
+    return $categories;
+});
+add_action('init',function(){
+    register_block_type(__DIR__.'/blocks/calculator');
+});
