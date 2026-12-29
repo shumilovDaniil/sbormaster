@@ -58,3 +58,7 @@ function sb_project_photos($item){
         : array_map(fn($i)=>$item->post_name."-$i",range(0,2));
     return array_map('sb_photo',array_filter($keys,fn($key)=>is_file(get_theme_file_path("img/site/$key.webp"))));
 }
+
+add_action('wp_enqueue_scripts',function(){
+    wp_enqueue_style('sb-company',get_theme_file_uri('company.css'),['sb'],filemtime(get_theme_file_path('company.css')));
+});

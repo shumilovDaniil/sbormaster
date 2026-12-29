@@ -26,14 +26,16 @@ if(range){
 }
 document.querySelectorAll('form[action*="admin-ajax"]').forEach(f=>f.onsubmit=async e=>{
  e.preventDefault();
- const b=f.querySelector('button'),o=f.querySelector('output');
- b.disabled=true;
+ const b=f.querySelector('button[type=submit]'),o=f.querySelector('output');
+ if(b.disabled)return;
+ b.disabled=true; o.textContent="Отправляем…"; o.removeAttribute("data-error");
  try{
  const r=await(await fetch(f.getAttribute('action'),{method:'POST',body:new FormData(f)})).json();
  if(!r.data)throw Error();
+ o.toggleAttribute("data-error",!r.success);
  o.textContent=r.data;
  if(r.success)f.reset();
- }catch{o.textContent='Ошибка отправки. Обновите страницу и повторите.'}
+ }catch{o.setAttribute("data-error","");o.textContent='Ошибка отправки. Обновите страницу и повторите.'}
  finally{b.disabled=false}
 });
 

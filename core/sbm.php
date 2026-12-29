@@ -13,19 +13,7 @@ function sb_seed(){
   if($slug=='home' && $id){update_option('page_on_front',$id);update_option('show_on_front','page');}
  }
 }
-function sb_lead(){
- check_ajax_referer('sb_form','token');
- $phone=preg_replace('/\D/','',sanitize_text_field(wp_unslash($_POST['phone']??'')));
- if(!preg_match('/^[78][0-9]{10}$/',$phone)||empty($_POST['agree']))wp_send_json_error('Проверьте телефон и согласие');
- $key='sb_'.wp_hash($_SERVER['REMOTE_ADDR']);
- if(get_transient($key))wp_send_json_error('Повторите через минуту');
- $id=wp_insert_post(['post_type'=>'sb_lead','post_status'=>'private','post_title'=>'Заявка '.current_time('mysql'),'post_content'=>$phone."\n".substr(sanitize_text_field(wp_unslash($_POST['subject']??'')),0,500)]);
- if(!$id)wp_send_json_error('Не удалось сохранить заявку');
- set_transient($key,1,60);
- wp_send_json_success('Заявка принята');
-}
-add_action('wp_ajax_nopriv_sb_lead','sb_lead');
-add_action('wp_ajax_sb_lead','sb_lead');
+require_once __DIR__.'/leads.php';
 
 add_action('init', function () {
     register_taxonomy('sb_group', 'service', [

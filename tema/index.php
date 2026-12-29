@@ -1,13 +1,37 @@
 <?php get_header(); ?>
 <main>
-<?php if(is_404()):?><section class="wrap"><h1>404</h1><a href="<?=sb_url('services')?>">Перейти к услугам →</a></section>
-<?php elseif(have_posts()): the_post(); if(is_front_page()):
-get_template_part('landing');
-elseif(is_page('portfolio')):get_template_part('portfolio');
-elseif(is_page('faq')):get_template_part('questions');
-elseif(is_page(['prices','contacts','jobs'])):get_template_part('info');elseif(is_page('services')):get_template_part('services'); elseif(is_singular(['service','project'])):get_template_part('detail'); elseif(is_page('calculator')):get_template_part('calculator');else:?>
-<section class="wrap article"><a href="<?=esc_url(home_url('/'))?>">Главная /</a><h1><?php the_title();?></h1><?php the_post_thumbnail('large');the_content();
-
-if(!is_page('policy')):?><button data-open>Оставить заявку</button><?php endif;?></section>
-<?php endif;endif;?></main>
-<?php get_footer(); ?>
+<?php
+if(have_posts()){
+    the_post();
+    $kind=get_post_field('post_name',get_the_ID());
+    $section_sizes=['about'=>25,'partners'=>2,'warranty'=>7,'offers'=>5,'policy'=>37,'jobs'=>14,'contacts'=>11,'prices'=>14];
+    if(is_front_page()){
+        get_template_part('landing');
+    }elseif(is_page() && isset($section_sizes[$kind])){
+        $lines=preg_split('/\R\s*\R/u',trim(get_the_content()));
+        // Preserve the full editor output if the page no longer follows the imported layout.
+        if(has_blocks() || count($lines)!==$section_sizes[$kind]){
+            get_template_part('parts/article');
+        }elseif($kind==='prices'){
+            get_template_part('info',null,compact('lines','kind'));
+        }else{
+            $template=match($kind){'about','policy','jobs'=>$kind, 'contacts'=>'contact-page', default=>'company'};
+            get_template_part('parts/'.$template,null,compact('lines','kind'));
+        }
+    }elseif(is_page('portfolio')){
+        get_template_part('portfolio');
+    }elseif(is_page('faq')){
+        get_template_part('questions');
+    }elseif(is_page('services')){
+        get_template_part('services');
+    }elseif(is_singular(['service','project'])){
+        get_template_part('detail');
+    }elseif(is_page('calculator')){
+        get_template_part('calculator');
+    }else{
+        get_template_part('parts/article');
+    }
+}
+?>
+</main>
+<?php get_footer();?>

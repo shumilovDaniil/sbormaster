@@ -1,0 +1,59 @@
+<?php
+defined('ABSPATH') || exit;
+
+function sb_request_field($key,$max,$multiline=false){
+    $raw=$_POST[$key]??'';
+    if(!is_string($raw)) wp_send_json_error('Проверьте поля формы',400);
+    $raw=wp_unslash($raw);
+    $value=$multiline?sanitize_textarea_field($raw):sanitize_text_field($raw);
+    if(mb_strlen($value)>$max) wp_send_json_error('Слишком длинное значение поля',400);
+    return $value;
+}
+
+function sb_lead(){
+    if(!check_ajax_referer('sb_form','token',false))wp_send_json_error('Обновите страницу и повторите отправку',403);
+    $types=['callback'=>'Заявка','job'=>'Анкета','partner'=>'Предложение'];
+    $type=sb_request_field('request_type',16)?:'callback';
+    if(!isset($types[$type]))wp_send_json_error('Неизвестный тип заявки',400);
+    $number=sb_request_field('phone',30);
+    $phone=preg_replace('/\D/','',$number);
+    if(!preg_match('/^[+0-9 ()-]+$/D',$number)||!preg_match('/^[78][0-9]{10}$/D',$phone)){
+        wp_send_json_error('Введите телефон из 11 цифр, начиная с +7 или 8',400);
+    }
+    if(!in_array(sb_request_field('agree',4),['1','on'],true))wp_send_json_error('Подтвердите согласие на обработку данных',400);
+    $lines=['Телефон: '.$phone];
+    $source=absint(sb_request_field('source_id',12));
+    if($source && is_post_publicly_viewable($source))$lines[]='Страница: '.get_the_title($source);
+    if($type==='callback'){
+        $lines[]='Тема: '.sb_request_field('subject',200);
+    }else{
+        $name=sb_request_field('name',80);
+        $message=sb_request_field('message',2000,true);
+        if($name===''||$message==='')wp_send_json_error('Заполните имя и описание',400);
+        $lines[]='Имя: '.$name;
+        $lines[]=$message;
+        if($type==='job'){
+            foreach(['age'=>['Возраст',1,120],'years'=>['Опыт в годах',0,100]] as $key=>[$label,$min,$max]){
+                $value=sb_request_field($key,3);
+                if($value==='')continue;
+                if(!ctype_digit($value)||(int)$value<$min||(int)$value>$max)wp_send_json_error('Проверьте поле «'.$label.'»',400);
+                $lines[]=$label.': '.$value;
+            }
+            $car=sb_request_field('car',3);
+            if(!in_array($car,['','yes','no'],true))wp_send_json_error('Проверьте поле «Наличие авто»',400);
+            if($car!=='')$lines[]='Авто: '.($car==='yes'?'да':'нет');
+        }
+    }
+    $key='sb_'.wp_hash($_SERVER['REMOTE_ADDR']??'local');
+    if(get_transient($key))wp_send_json_error('Повторите через минуту',429);
+    $id=wp_insert_post(wp_slash([
+        'post_type'=>'sb_lead','post_status'=>'private',
+        'post_title'=>$types[$type].' '.current_time('mysql'),
+        'post_content'=>implode("\n",$lines),
+    ]),true);
+    if(is_wp_error($id)||!$id)wp_send_json_error('Не удалось сохранить заявку',500);
+    set_transient($key,1,60);
+    wp_send_json_success($type==='partner'?'Предложение принято':($type==='job'?'Анкета принята':'Заявка принята'));
+}
+add_action('wp_ajax_nopriv_sb_lead','sb_lead');
+add_action('wp_ajax_sb_lead','sb_lead');
