@@ -7,6 +7,11 @@ if(have_posts()){
     $section_sizes=['about'=>25,'partners'=>2,'warranty'=>7,'offers'=>5,'policy'=>37,'jobs'=>14,'contacts'=>11,'prices'=>14];
     if(is_front_page()){
         get_template_part('landing');
+    }elseif(is_page() && has_block('sbm/banner') && !is_page(['services','portfolio'])){
+        the_content();
+        if(is_page('calculator') && !has_block('sbm/calculator')){
+            get_template_part('calculator',null,['heading'=>'']);
+        }
     }elseif(is_page() && isset($section_sizes[$kind])){
         $lines=preg_split('/\R\s*\R/u',trim(get_the_content()));
         // Preserve the full editor output if the page no longer follows the imported layout.

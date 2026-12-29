@@ -1,0 +1,14 @@
+<?php
+defined('ABSPATH') || exit;
+$title=trim(wp_strip_all_tags($attributes['heading']))?:get_the_title();
+$intro=wp_strip_all_tags(str_replace(['<br>','<br/>','<br />'],"\n",$attributes['intro']));
+$id=absint($attributes['imageId']);
+$src=$id && wp_attachment_is_image($id)?wp_get_attachment_image_url($id,'full'):'';
+?>
+<div <?=get_block_wrapper_attributes()?>>
+    <?php if(locate_template('parts/banner.php')):
+        get_template_part(is_front_page()?'parts/hero':'parts/banner',null,compact('title','intro','src'));
+    else:?>
+        <h1><?=esc_html($title)?></h1><p><?=esc_html($intro)?></p>
+    <?php endif;?>
+</div>

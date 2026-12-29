@@ -1,4 +1,5 @@
 <?php
+if(is_page('services') && !isset($args['terms']))$args['terms']=sb_service_terms();
 $photo=$args['photo']??'';
 $src=$args['src']??($photo?sb_photo($photo):'');
 $parent=$args['parent']??'';

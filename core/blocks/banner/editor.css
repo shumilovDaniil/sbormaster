@@ -1,0 +1,7 @@
+.wp-block-sbm-banner{position:relative;isolation:isolate;background:#32695f;color:white;padding:50px 5%;overflow-wrap:anywhere}
+.wp-block-sbm-banner>img,.wp-block-sbm-banner:before{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wp-block-sbm-banner>img{object-fit:cover;mix-blend-mode:multiply;filter:grayscale(1);z-index:-2}
+.wp-block-sbm-banner:before{content:'';background:linear-gradient(90deg,#32695f,transparent);z-index:-1}
+.wp-block-sbm-banner h1,.wp-block-sbm-banner p{color:white;font-family:"Avenir Next Cyr",Arial,sans-serif}
+.wp-block-sbm-banner h1{font-size:clamp(24px,4vw,48px);font-weight:500;line-height:1.1;margin:0}
+.wp-block-sbm-banner p{max-width:640px;margin:20px 0 0;font-size:18px;line-height:1.5}

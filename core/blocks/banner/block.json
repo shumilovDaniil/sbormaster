@@ -1,0 +1,17 @@
+{
+    "apiVersion": 3,
+    "name": "sbm/banner",
+    "title": "Зелёный баннер",
+    "category": "sbm",
+    "icon": "cover-image",
+    "description": "Первый экран с заголовком, описанием и необязательной фотографией.",
+    "attributes": {
+        "heading": {"type": "string", "default": ""},
+        "intro": {"type": "string", "default": ""},
+        "imageId": {"type": "integer", "default": 0}
+    },
+    "supports": {"html": false, "multiple": false},
+    "editorScript": "file:./editor.js",
+    "editorStyle": "file:./editor.css",
+    "render": "file:./render.php"
+}

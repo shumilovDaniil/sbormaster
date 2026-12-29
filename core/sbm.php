@@ -49,4 +49,5 @@ add_filter('block_categories_all',function($categories){
 });
 add_action('init',function(){
     register_block_type(__DIR__.'/blocks/calculator');
+    register_block_type(__DIR__.'/blocks/banner');
 });

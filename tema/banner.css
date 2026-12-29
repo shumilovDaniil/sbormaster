@@ -59,3 +59,6 @@ main.missing{position:relative;background:none;color:white}
 .sb-banner__tabs{margin-right:-15px;padding-right:15px}
 .sb-banner__tabs button{padding-inline:14px}
 }
+.hero{position:relative;isolation:isolate}
+.hero .pitch p{white-space:pre-line}
+main:has(>.wp-block-sbm-banner)>:is(p,h2,h3,ul,ol,figure){width:min(92%,1000px);margin-inline:auto}
