@@ -1,5 +1,8 @@
 {
   "dependencies": {
     "@wp-playground/cli": "^3.1.73"
+  },
+  "scripts": {
+    "start": "wp-playground-cli server --port=9411 --mount=./tema:/wordpress/wp-content/themes/sbormaster --mount=./core:/wordpress/wp-content/plugins/sbm --blueprint=blueprint.json"
   }
 }
