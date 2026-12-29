@@ -94,3 +94,7 @@ add_action('wp_enqueue_scripts',function(){
         wp_enqueue_style('sb-services',get_theme_file_uri('services.css'),['sb-prices'],filemtime(get_theme_file_path('services.css')));
     }
 });
+
+add_action('wp_enqueue_scripts',function(){
+    wp_enqueue_style('sb-banner',get_theme_file_uri('banner.css'),['sb-prices'],filemtime(get_theme_file_path('banner.css')));
+});

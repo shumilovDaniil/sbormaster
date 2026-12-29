@@ -1,14 +1,10 @@
 <?php
 $kind=$args['kind'];
 $c=sb_contacts();
+get_template_part('parts/banner',null,$args+['overlap'=>true,'parent'=>$kind==='partners'?'':'about']);
 ?>
-<section class="inside feature feature--<?=esc_attr($kind)?>">
+<section class="feature">
     <div class="wrap">
-        <?php if($kind!=='partners'):?>
-            <a href="<?=sb_url('about')?>">О компании</a> / <?=esc_html($args['crumb'])?>
-        <?php endif;?>
-        <h1><?=esc_html($args['title'])?></h1>
-        <?php if(!empty($args['intro'])):?><p class="intro"><?=esc_html($args['intro'])?></p><?php endif;?>
         <div class="feature__row">
             <div class="feature__image">
                 <img src="<?=sb_photo($kind)?>" alt="">

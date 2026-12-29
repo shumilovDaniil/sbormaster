@@ -1,8 +1,7 @@
-<?php $p=$args['lines'];?>
-<section class="inside jobs">
+<?php $p=$args['lines'];
+get_template_part('parts/banner',null,['title'=>$p[0],'parent'=>'about','crumb'=>'Вакансии','overlap'=>true]);?>
+<section class="jobs">
     <div class="wrap">
-        <a href="<?=sb_url('about')?>">О компании</a> / Вакансии
-        <h1><?=esc_html($p[0])?></h1>
         <div class="job-columns">
             <?php foreach([[1,6],[8,3]] as [$index,$length]):?>
                 <div>

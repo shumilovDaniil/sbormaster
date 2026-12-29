@@ -23,7 +23,7 @@ const {chromium}=require('playwright');
         await page.goto(base+'/services/');
         await verify('catalog');
         assert.equal(await page.locator('.catalog h2:visible').count(),4);
-        await page.getByRole('button',{name:'Офис',exact:true}).click();
+        await page.getByRole('button',{name:'Офисы',exact:true}).click();
         assert(new URL(page.url()).searchParams.has('group'));
         await page.reload();
         assert.equal(await page.locator('.catalog a:visible').count(),2);

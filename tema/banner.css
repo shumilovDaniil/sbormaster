@@ -1,0 +1,61 @@
+main{isolation:isolate}
+.sb-banner{position:relative;color:white;overflow-wrap:anywhere;padding:60px 0;min-height:380px}
+.sb-banner__back{position:absolute;inset:0;overflow:hidden;isolation:isolate;background:#32695f;z-index:-1;pointer-events:none}
+.sb-banner__back img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1);mix-blend-mode:multiply}
+.sb-banner__back:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#32695f,transparent)}
+/* Crops from the desktop image transforms. */
+.sb-banner__catalog{object-position:left 33.2%;transform:scale(1.092);transform-origin:left 33.2%}
+.sb-banner__rates{object-position:2.5% 74.3%;transform:scale(-1.227,1.227);transform-origin:50% 74.3%;translate:11% 0}
+.sb-banner__company{object-position:left 53%;transform:scale(1.163);transform-origin:left 53%}
+.sb-banner__inside{object-position:77% 99.4%;transform:scale(1.338);transform-origin:77% 99.4%}
+.sb-banner--overlap{min-height:0;padding-bottom:40px}
+.sb-banner--overlap .sb-banner__back{height:max(380px,100% + 50px)}
+.sb-banner--nested{padding-top:80px}
+.sb-banner nav{display:flex;justify-content:start;gap:10px;color:#c3d9d5;line-height:24px;margin-bottom:10px}
+.sb-banner nav a{color:#ffa248;flex:none}
+.sb-banner h1{font-size:clamp(34px,4vw,48px);line-height:1.1;margin:0}
+.sb-banner p{max-width:760px;margin:20px 0 0;font-size:18px;line-height:1.5;white-space:pre-line}
+.sb-banner:has(.sb-banner__catalog,.sb-banner__rates) p{max-width:640px}
+.sb-banner__tabs{display:flex;gap:10px;overflow-x:auto;margin:50px 0 0;scrollbar-width:thin;scrollbar-color:#ffffff80 transparent}
+.sb-banner__tabs :is(button,a){display:block;flex:none;color:white;background:transparent;border:1px solid currentColor;border-radius:10px;font:500 16px/22px "Avenir Next Cyr",Arial,sans-serif;padding:10px 24px}
+.sb-banner__tabs :is(button,a):is(:hover,:focus-visible,[aria-pressed=true]){background:white;color:#32695f;filter:none;border-color:white;outline-offset:-4px}
+.sb-banner #matches{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.sb-banner--overlap+section.wrap,.sb-banner+.jobs .job-columns{margin-top:0;padding-top:0}
+.sb-banner+.project-detail .detail-body{margin-top:0}
+.sb-banner+.portfolio,.sb-banner+.questions{padding-bottom:80px}
+.sb-banner+.catalog .cards{margin-top:0}
+.sb-banner+.catalog .cards h2:first-child{margin-top:100px}
+.sb-banner+.catalog .cards:has(h2[hidden]){padding-top:60px}
+.sb-banner+.price-layout{padding-top:80px}
+@media(max-width:850px){
+.sb-banner{padding:50px 0 30px;min-height:0}
+.sb-banner--overlap{padding-bottom:20px}
+.sb-banner--overlap .sb-banner__back{height:calc(100% + 50px)}
+.sb-banner nav{font-size:14px;line-height:18px}
+.sb-banner h1{font-size:clamp(24px,5vw,36px)}
+.sb-banner p{font-size:16px}
+.sb-banner__tabs{margin-right:-4vw;padding-right:4vw;scrollbar-width:none}
+.sb-banner__tabs :is(button,a){padding-inline:14px}
+.sb-banner__back img{object-position:center;transform:none;translate:none}
+.sb-banner__back .sb-banner__rates{transform:scaleX(-1)}
+.sb-banner__back:after{background:linear-gradient(90deg,#32695fed,#32695f38)}
+.sb-banner+.catalog .cards h2:first-child{margin-top:30px}
+.sb-banner+.price-layout,.sb-banner+.catalog .cards:has(h2[hidden]){padding-top:36px}
+.sb-banner+.project-detail .detail-body{padding-top:16px}
+}
+.sb-banner--compact{min-height:0}
+.sb-banner--compact+section.wrap{padding-top:50px}
+.sb-banner__tabs button[data-group=all][aria-pressed=true]{display:none}
+.sb-banner__tabs.filters{flex-wrap:nowrap}
+.sb-banner__tabs button{padding-inline:24px}
+.sb-banner:has(.sb-banner__catalog) p{max-width:620px}
+.service-page .lead-form strong{max-width:225px;line-height:1.15}
+.service-page .lead-form strong span{color:var(--green)}
+main.missing{position:relative;background:none;color:white}
+.missing .sb-banner__back img{transform:scaleX(-1)}
+.missing h1{color:white}
+@media(max-width:850px){
+.sb-banner .wrap{width:calc(100% - 30px)}
+.sb-banner__tabs{margin-right:-15px;padding-right:15px}
+.sb-banner__tabs button{padding-inline:14px}
+}

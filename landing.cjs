@@ -19,7 +19,7 @@ const {chromium} = require('playwright');
    if([1920,390].includes(width))await page.screenshot({path:'.local/landing-'+width+'.png',fullPage:true});
   }
   await page.locator('.directions a').nth(2).click();
-  assert.equal(await page.innerText('.filters [aria-pressed=true]'),'Офис');
+  assert.equal(await page.innerText('.filters [aria-pressed=true]'),'Офисы');
   console.log('Home and category link passed');
  }finally{await browser.close()}
 })();

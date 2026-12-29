@@ -1,17 +1,12 @@
-<?php $p=$args['lines'];?>
-<section class="inside company-top">
-    <div class="wrap">
-        <h1><?=esc_html($p[0])?></h1>
-        <p class="intro"><?=esc_html($p[1])?></p>
-        <div class="quick-links">
-            <?php foreach(['offers','warranty','faq','jobs','contacts'] as $slug):
-                $page=get_page_by_path($slug);
-                if(!$page || !is_post_publicly_viewable($page))continue;?>
-                <a href="<?=esc_url(get_permalink($page))?>"><?=esc_html(get_the_title($page))?></a>
-            <?php endforeach;?>
-        </div>
-    </div>
-</section>
+<?php
+$p=$args['lines'];
+$links=[];
+foreach(['offers','warranty','faq','jobs','contacts'] as $slug){
+    $page=get_page_by_path($slug);
+    if($page && is_post_publicly_viewable($page))$links[get_the_title($page)]=get_permalink($page);
+}
+get_template_part('parts/banner',null,['title'=>$p[0],'intro'=>$p[1],'photo'=>'company','links'=>$links]);
+?>
 <?php get_template_part('benefits');?>
 <div class="pale">
 <?php get_template_part('parts/pair',null,[

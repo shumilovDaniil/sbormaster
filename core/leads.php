@@ -25,6 +25,8 @@ function sb_lead(){
     $source=absint(sb_request_field('source_id',12));
     if($source && is_post_publicly_viewable($source))$lines[]='Страница: '.get_the_title($source);
     if($type==='callback'){
+        $name=sb_request_field('name',80);
+        if($name!=='')$lines[]='Имя: '.$name;
         $lines[]='Тема: '.sb_request_field('subject',200);
     }elseif($type==='estimate'){
         $name=sb_request_field('name',80);

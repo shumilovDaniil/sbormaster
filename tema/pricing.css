@@ -1,4 +1,3 @@
-.price-top{--banner:url(img/site/rates.webp);padding-bottom:70px}
 .price-layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:40px;align-items:start}
 .price-layout aside{position:sticky;top:44px}
 .price-layout aside form,.rate-sheet{box-shadow:0 6px 36px #16192610}
@@ -20,7 +19,8 @@
 .extra-rate span{color:var(--green);min-width:120px}
 .warranty-link{padding:28px;border-radius:10px;background:var(--green);color:white;margin-top:40px}
 .pricing-notes>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
-.calc--page{background:#f8f8fa;color:#191919}
+.calc--page{background:none;color:#191919}
+.calc--page section.wrap{padding-top:0}
 .calc--page h1{text-align:center}
 .estimate [hidden]{display:none}
 .estimate .estimate__inputs,.estimate .estimate__item{display:grid;grid-template-columns:minmax(0,1fr);align-items:end}

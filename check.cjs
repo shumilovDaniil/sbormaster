@@ -18,7 +18,7 @@ for(const width of [1440,1024,851,768,390,320]){
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);
  if(width===1440)await p.screenshot({path:'.local/catalog.png'});
 }
-for(const [group,n] of Object.entries({'Квартира':5,'Организации':3,'Офис':2,'Учреждения':5,'Все услуги':15})){
+for(const [group,n] of Object.entries({'Квартиры':5,'Организации':3,'Офисы':2,'Учреждения':5,'Все услуги':15})){
  await p.getByRole('button',{name:group,exact:true}).click();
  assert.equal(await p.locator('.cards a:visible').count(),n);
 }

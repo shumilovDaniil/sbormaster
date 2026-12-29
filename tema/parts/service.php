@@ -4,10 +4,9 @@ $office=$item->post_name==='service-22';
 $title=$office && get_the_title()==='Офисная мебель'?'Сборка офисной мебели':get_the_title();
 $rates=['service-7'=>'kitchen','service-9'=>'closet','service-3'=>'sofa','service-5'=>'room','service-11'=>'wall','service-19'=>'rack'];
 $rate=$rates[$item->post_name]??null;
-?>
+
+get_template_part('parts/banner',null,['title'=>$title,'parent'=>'services','parentLabel'=>'Услуги','overlap'=>true]);?>
 <section class="wrap detail service-page">
-    <nav aria-label="Хлебные крошки"><a href="<?=sb_url('services')?>">Услуги</a> / <span><?=esc_html($title)?></span></nav>
-    <h1><?=esc_html($title)?></h1>
     <div class="feature__row">
         <div class="service-photo">
             <?php if($office && !has_post_thumbnail()):?>

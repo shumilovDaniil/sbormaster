@@ -1,16 +1,11 @@
-<?php $p=$args['lines'];?>
-<section class="inside price-top">
-    <div class="wrap">
-        <h1><?=esc_html($p[0])?></h1>
-        <p class="intro"><?=esc_html($p[1])?></p>
-        <div class="quick-links">
-            <a href="#home-prices">Мебель для дома</a>
-            <a href="#office-prices">Офисная мебель</a>
-            <a href="#extra">Дополнительные работы</a>
-            <a href="<?=sb_url('calculator')?>">Калькулятор</a>
-        </div>
-    </div>
-</section>
+<?php
+$p=$args['lines'];
+get_template_part('parts/banner',null,[
+    'title'=>$p[0],'intro'=>$p[1],'photo'=>'rates',
+    'links'=>['Мебель'=>'#home-prices','Офисная мебель'=>'#office-prices','Кухня'=>'#extra-5',
+        'Установка техники'=>'#extra-8','Подключение техники'=>'#extra-9']
+]);
+?>
 <section class="wrap price-layout">
     <div>
         <h2 id="home-prices"><?=esc_html($p[2])?></h2>
@@ -26,7 +21,7 @@
         <h2 id="extra">Дополнительные работы</h2>
         <p>Для расчёта укажите состав работ и модель техники.</p>
         <?php foreach([5,8,9] as $i):?>
-            <button class="extra-rate" data-open data-question="<?=esc_attr($p[$i])?>"><?=esc_html($p[$i])?> <span>Уточнить цену →</span></button>
+            <button class="extra-rate" id="extra-<?=$i?>" data-open data-question="<?=esc_attr($p[$i])?>"><?=esc_html($p[$i])?> <span>Уточнить цену →</span></button>
         <?php endforeach;?>
         <a class="warranty-link" href="<?=sb_url('warranty')?>"><?=esc_html($p[6])?> →</a>
     </div>
