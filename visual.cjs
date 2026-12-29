@@ -41,6 +41,17 @@ const routes=['','calculator','prices','services','service/service-22','about','
     await page.setViewportSize({width,height:940});
     const scroll=await page.evaluate(()=>document.documentElement.scrollWidth);
     if(scroll!==width)errors.push([file,width,scroll]);
+    if(!slug && width===320){
+     const rows=await page.locator('.benefits div').evaluateAll(nodes=>nodes.map(el=>{
+      const icon=el.querySelector('img').getBoundingClientRect();
+      const label=el.querySelector('span').getBoundingClientRect();
+      return [icon.x,icon.y+scrollY,icon.width,icon.height,label.x,label.y+scrollY,label.width,label.height].map(Math.round);
+     }));
+     assert.deepEqual(rows,[889,999,1109,1219].map((y,i)=>{
+      const height=i===0||i===3?40:60;
+      return [15,y,80,80,105,y+(80-height)/2,200,height];
+     }),'320px home benefits vs Figma');
+    }
     if([1920,320].includes(width)){
      if(!slug||slug==='calculator'){
       const box=await page.locator('.estimate').boundingBox();

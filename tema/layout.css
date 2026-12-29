@@ -109,9 +109,9 @@ footer{padding:40px 0 50px;min-height:335px}
 }
 @media(max-width:580px){
 .home .pitch p{font-size:18px;line-height:24.7px;margin-bottom:29px}
-.benefits{padding:40px 0;row-gap:30px}
-.benefits img{width:80px;height:80px;margin-bottom:18px}
-.benefits div{font-size:16px;line-height:21px}
+.benefits{grid-template-columns:1fr;padding:30px 0;row-gap:30px;text-align:left}
+.benefits img{width:80px;height:80px;margin:0}
+.benefits div{display:grid;grid-template-columns:80px minmax(0,1fr);align-items:center;gap:10px;font-size:16px;line-height:20px;text-wrap:wrap}
 section.wrap.difference{padding:0 0 30px;gap:30px}
 .difference .portrait{margin-inline:-15px}
 .difference .portrait img{height:clamp(360px,141vw,450px);border-radius:0}
@@ -455,3 +455,14 @@ section.wrap.pricing-notes{padding-bottom:93px}
 .service-page .pills{margin-bottom:24px}
 .service-page .pills li{padding-block:8px}
 }
+.home .tiles a:hover img,.home .tiles a:focus-visible img{background:var(--accent)}
+.home .tiles a:is(:hover,:focus-visible) strong{color:#ed7716}
+.story a.more{color:white;background:var(--accent)}
+@media(min-width:1101px){
+.work-slider button{border-radius:10px;color:#191919;font-weight:300}
+}
+@media(min-width:1510px){
+.work-slider button:first-of-type{left:-80px}
+.work-slider button:last-of-type{right:-80px}
+}
+@media(max-width:580px){.home .hero{overflow:clip}}

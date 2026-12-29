@@ -31,7 +31,7 @@ if($variant==='hero'){
 <div class="wrap showcase showcase--team">
 <div class="split story">
 <div><h2><?=esc_html($home['story_title'])?></h2><?=wpautop(esc_html($home['story_text']))?>
-<a class="more" href="<?=sb_url('about')?>">Подробнее</a></div>
+<a class="more" href="<?=sb_url('portfolio')?>">Портфолио</a></div>
 <div class="film"><?php sb_home_image('team','Мастера устанавливают мебель','',$home);?>
 <?php if(!empty($home['video'])):?><a href="<?=esc_url($home['video'])?>" aria-label="Смотреть видео о работе мастеров">▶</a><?php endif;?></div>
 </div>
