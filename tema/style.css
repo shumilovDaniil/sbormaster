@@ -162,3 +162,64 @@ footer .site-end{grid-template-columns:1fr}
 }
 .film{position:relative}
 .film a{position:absolute;inset:0;margin:auto;display:grid;place-items:center;background:white;width:76px;height:76px;border-radius:50%;font-size:26px}
+
+.mobile-request{display:none}
+.inside{padding:60px 0 100px;position:relative;isolation:isolate}
+.inside:before{content:'';position:absolute;inset:0 0 auto;height:380px;background:linear-gradient(90deg,#f8f8fa 15%,#f8f8faeb 45%,#f8f8fa4d),var(--banner) center/cover;z-index:-1}
+.portfolio{--banner:url(img/site/inside.webp)}
+.intro{max-width:760px;font-size:18px;line-height:1.5;margin-bottom:40px}
+.project-row{display:grid;grid-template-columns:1.1fr repeat(3,minmax(0,1fr));gap:10px;padding:30px;background:white;border-radius:20px;box-shadow:0 6px 36px #1619260d;margin-bottom:30px;align-items:center;text-align:center}
+.project-row>img{width:100%;height:220px;object-fit:cover;border-radius:10px}
+.project-row div{padding:0 12px;min-width:0;overflow-wrap:anywhere}
+.project-row div img{height:120px;width:100%;object-fit:contain}
+.project-row h2{font-size:18px;margin:12px 0}
+.project-row small{color:#32695f}
+.project-detail .detail-body{padding:30px;background:white;box-shadow:0 6px 36px #1619260d;gap:30px}
+.project-detail .gallery{gap:16px}
+.project-detail .gallery img{aspect-ratio:27/22}
+.questions{--banner:url(img/site/questions.webp);padding-top:80px}
+.questions h1{margin:12px 0 40px}
+.questions-list{background:white;border-radius:20px;box-shadow:0 6px 36px #1619260d;padding:8px 30px}
+.questions details+details{border-top:1px solid #e1e1eb}
+.questions summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:clamp(18px,2vw,24px);font-weight:500;line-height:1.2;padding:20px 0}
+.questions summary::-webkit-details-marker{display:none}
+.questions summary:after{content:'+';color:#32695f;font-size:28px;line-height:1}
+.questions details[open] summary:after{content:'−'}
+.questions details p{margin:0 0 20px;max-width:1090px;font-size:18px;line-height:1.5}
+.questions details button{margin-bottom:20px}
+.inquiry{text-align:center;background:#f8f8fa;padding:80px 0}
+.inquiry p{max-width:480px;margin:0 auto 28px}
+.missing{display:grid;place-items:center;min-height:800px;text-align:center;background:linear-gradient(#fffd,#fffd),url(img/site/missing.webp) center/cover;padding:28px}
+.missing h1{font-size:clamp(100px,16vw,200px);color:var(--green);font-weight:700}
+.missing p{font-size:clamp(20px,3vw,30px);max-width:510px}
+.missing .more{display:inline-block;background:var(--orange);padding:16px 38px;border-radius:10px;color:#191919}
+@media(max-width:1000px){
+.project-row{grid-template-columns:repeat(3,minmax(0,1fr));padding:16px}
+.project-row div{grid-column:1/-1}
+.project-row div img{height:70px}
+.project-row>img{height:auto;aspect-ratio:1}
+.project-detail .detail-body{grid-template-columns:minmax(0,1fr);padding:16px}
+.project-detail .detail-body form{margin-inline:auto}
+}
+@media(max-width:580px){
+.top .row{min-height:34px}
+header.mast{height:75px}
+.mast img{width:118px}
+.home .stage{display:flex;flex-direction:column;align-items:stretch;width:calc(100% - 30px);padding:50px 0 30px}
+.home .pitch h1,.home .pitch p{width:100%;max-width:420px}
+.home .pitch h1{font-size:24px;line-height:1.1;margin-bottom:20px}
+.home .pitch p{font-size:20px;line-height:1.24;margin:0 0 25px}
+.home .tiles{gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}
+.home .tiles a{flex:0 0 180px;scroll-snap-align:start;padding:0 15px 14px;font-size:14px;line-height:1.28}
+.home .tiles img{width:calc(100% + 30px);margin:0 -15px;height:110px}
+.home .tiles strong{font-size:16px}
+.home .stage .man{order:1;position:static;width:min(100%,278px);margin:0 auto -83px;max-height:none}
+.stage form{display:none}
+.mobile-request{display:block;position:relative;order:2;min-height:53px}
+.inside,.inquiry{padding:40px 0}
+.inside h1{font-size:27px}
+.questions-list{padding:0 15px}
+.questions details p,.intro{font-size:16px}
+.project-detail .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.missing{min-height:500px}
+}

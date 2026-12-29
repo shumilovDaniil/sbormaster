@@ -1,7 +1,8 @@
 const modal=document.querySelector('dialog'), range=document.querySelector('.calc input');
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
  const field=modal.querySelector('[name=subject]');
- field.value=field.defaultValue;
+ field.value=b.dataset.question||field.defaultValue;
+ modal.querySelector('output').textContent='';
  if(b.closest('.calc')) field.value=estimate();
  modal.showModal();
 });

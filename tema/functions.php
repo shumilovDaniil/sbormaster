@@ -37,10 +37,12 @@ function sb_cover($item,$detail=false) {
     }
     $gallery=$project && $detail;
     if($gallery) echo '<div class="gallery">';
-    for($i=0;$i<($gallery?3:1);$i++){
-        $key=$item->post_name.($project?"-$i":'');
-        if(!is_file(get_theme_file_path("img/site/$key.webp")))continue;
-        $url=sb_photo($key);
+    $images=$gallery ? sb_project_photos($item) : [];
+    if(!$gallery){
+        $key=$item->post_name.($project?'-0':'');
+        if(is_file(get_theme_file_path("img/site/$key.webp"))) $images[]=sb_photo($key);
+    }
+    foreach($images as $i=>$url){
         if($gallery) echo '<a href="'.$url.'">';
         echo '<img loading="lazy" src="'.$url.'" alt="'.esc_attr($item->post_title.' — '.($i+1)).'">';
         if($gallery) echo '</a>';
@@ -49,3 +51,10 @@ function sb_cover($item,$detail=false) {
 }
 require_once __DIR__.'/contacts.php';
 require_once __DIR__.'/home-settings.php';
+
+function sb_project_photos($item){
+    $keys=$item->post_name==='project-2'
+        ? array_merge(['project-2-0'],array_map(fn($i)=>"lab-$i",range(3,11)))
+        : array_map(fn($i)=>$item->post_name."-$i",range(0,2));
+    return array_map('sb_photo',array_filter($keys,fn($key)=>is_file(get_theme_file_path("img/site/$key.webp"))));
+}

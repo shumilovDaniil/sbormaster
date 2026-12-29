@@ -15,3 +15,5 @@ if($item && is_post_publicly_viewable($item)):?>
 <p>Наша профессиональная команда будет рада ответить на любые вопросы</p>
 <a href="<?=sb_url('contacts')?>">Все контакты →</a></div>
 </div></footer>
+<dialog><button class="close" aria-label="Закрыть">×</button><?php get_template_part('form');?></dialog>
+<?php wp_footer();?></body></html>

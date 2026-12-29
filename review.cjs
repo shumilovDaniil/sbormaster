@@ -22,7 +22,7 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict');
  }
  if(slug.startsWith('project/')){
  await p.click('.gallery a');await p.keyboard.press('ArrowRight');
- assert.match(await p.getAttribute('.viewer img','src'),/-1.webp/);
+ assert.equal(await p.getAttribute('.viewer img','src'),await p.locator('.gallery a').nth(1).getAttribute('href'));
  await p.keyboard.press('Escape');
  }
  if(!slug)console.log(await p.evaluate(()=>[...document.fonts].map(f=>[f.weight,f.status])));

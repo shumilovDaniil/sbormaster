@@ -9,6 +9,7 @@ $target=get_page_by_path("service-$id",OBJECT,'service');
 $url=$target && is_post_publicly_viewable($target)?get_permalink($target):sb_url('services');?>
 <a href="<?=esc_url($url)?>"><img src="<?=sb_img('pic'.$i)?>" alt=""><strong><?=esc_html($home['tile'.$i])?></strong><?=esc_html($home['intro'.$i])?></a>
 <?php endforeach;?></div></div>
+<button class="mobile-request" data-open>Заказать сборщика</button>
 <?php get_template_part('form');?></div></div>
 <?php get_template_part("benefits");?>
 <div class="pale">
