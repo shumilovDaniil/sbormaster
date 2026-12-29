@@ -75,3 +75,34 @@ if (photos.length) {
    if(e.key==='ArrowLeft')prev.click();
  };
 }
+
+const toggles = document.querySelectorAll('.expand');
+function hideGroups() {
+ for (const button of toggles) {
+   button.setAttribute('aria-expanded','false');
+   document.getElementById(button.getAttribute('aria-controls')).hidden=true;
+ }
+}
+for(const button of toggles) button.onclick=()=>{
+ const panel=document.getElementById(button.getAttribute('aria-controls'));
+ const open=panel.hidden;
+ hideGroups();
+ panel.hidden=!open;
+ button.setAttribute('aria-expanded',String(open));
+};
+function hideMenu(){
+ hideGroups();
+ menu.setAttribute('aria-expanded','false');
+ document.getElementById('links').classList.remove('show');
+}
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return;
+ const active=document.querySelector('.expand[aria-expanded=true]');
+ if(active){hideGroups();active.focus()}
+ else if(menu.getAttribute('aria-expanded')==='true'){hideMenu();menu.focus()}
+});
+document.addEventListener('click',e=>{
+ if(!e.target.closest('#links,#toggle'))hideMenu();
+ else if(!e.target.closest('.nav-item'))hideGroups();
+});
+matchMedia('(max-width:1200px)').addEventListener('change',hideMenu);

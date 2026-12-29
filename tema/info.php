@@ -12,7 +12,11 @@ if(has_blocks()): the_content(); else: ?>
 <a class="cta" href="<?=sb_url('calculator')?>">Рассчитать стоимость →</a>
 <?php else:?>
 <div class="detail-body"><article>
-<?php foreach($parts as $line):
+<?php if(is_page('contacts')){
+    $c=sb_contacts();
+    $parts=[$parts[0], 'Адрес', $c['address'], $c['hours'], $c['phone'], $c['email']];
+}
+foreach($parts as $line):
 if(is_email($line)) echo '<p><a href="mailto:'.esc_attr($line).'">'.esc_html($line).'</a></p>';
 elseif(str_starts_with($line,'+7')) echo '<p><a href="tel:+'.preg_replace('/\D/','',$line).'">'.esc_html($line).'</a></p>';
 elseif(in_array($line,['Адрес','Мы предлагаем','Почему нужно работать в СборМастер','Хотим видеть в сотруднике'])) echo '<h2>'.esc_html($line).'</h2>';
