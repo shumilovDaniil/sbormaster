@@ -34,7 +34,9 @@ function sb_cards($type, $count=-1, $headings=[]) {
             $rate=sb_service_rate($item->post_name);
             ?>
             <a data-groups="<?=esc_attr(implode(' ',$groups))?>" href="<?=esc_url(get_permalink($item))?>">
-                <?php sb_cover($item); ?>
+                <?php if($headings):?>
+                    <div class="catalog-photo"><?php sb_cover($item); ?></div>
+                <?php else:sb_cover($item);endif;?>
                 <?php if($rate && $headings):?>
                     <small>от <?=number_format(sb_pricing()['items'][$rate][2],0,',',' ')?> ₽</small>
                 <?php endif;?>
