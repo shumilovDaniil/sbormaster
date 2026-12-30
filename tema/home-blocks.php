@@ -119,3 +119,9 @@ add_filter('page_row_actions',function($actions,$page){
     }
     return $actions;
 },10,2);
+
+add_action('enqueue_block_editor_assets',function(){
+    wp_add_inline_script('sbm-banner-editor-script','window.sbmBannerPhotos='.wp_json_encode([
+        'services'=>sb_photo('catalog'),'portfolio'=>sb_photo('inside')
+    ]).';','before');
+});

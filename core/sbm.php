@@ -56,4 +56,6 @@ add_action('init',function(){
     register_block_type(__DIR__.'/blocks/banner');
     register_block_type(__DIR__.'/blocks/home');
     register_block_type(__DIR__.'/blocks/section');
+    register_block_type(__DIR__.'/blocks/faq');
 });
+require_once __DIR__.'/demo-blocks.php';

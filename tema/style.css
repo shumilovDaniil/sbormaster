@@ -71,7 +71,9 @@
 .expand{font-size:20px;line-height:1;background:none;color:inherit;padding:8px 4px 14px}
 .expand[aria-expanded=true]{transform:rotate(180deg)}
 .subnav,.mast .sub-menu{position:absolute;top:100%;left:0;background:white;min-width:215px;width:max-content;max-width:320px;max-height:60vh;overflow:auto;box-shadow:0 10px 32px #0002;border-radius:12px;padding:12px;white-space:normal;font-size:16px;z-index:5}
-.subnav a,.sub-menu a{display:block;padding:9px 14px;overflow-wrap:anywhere}
+#links :is(.subnav,.sub-menu){max-height:none;overflow:visible}
+#list-services{width:clamp(100%, 44vw, 510px);max-width:510px;column-width:220px;column-gap:12px}
+.subnav a,.sub-menu a{break-inside:avoid;display:block;padding:9px 14px;overflow-wrap:anywhere}
 .subnav a:hover,.sub-menu a:hover{background:#f8f8fa;color:#32695f}
 .mast li{position:relative}
 .mast .sub-menu{display:none}
@@ -91,7 +93,7 @@ footer .site-end{grid-template-columns:276px 200px 230px 266px;justify-content:s
 .top .phone{margin-left:auto}
 .mast{height:94px}
 .mast img{width:142px;height:auto}
-#links.show{max-height:70vh;overflow:auto;box-shadow:0 16px 30px #0002;gap:0;justify-content:stretch;padding:16px}
+#links.show{box-shadow:0 16px 30px #0002;gap:0;justify-content:stretch;padding:16px}
 .nav-item{flex-wrap:wrap;justify-content:space-between;border-bottom:1px solid #eee}
 .nav-item>a{padding:13px 0;flex:1}
 .expand{padding:10px 18px}

@@ -8,6 +8,7 @@
     "attributes": {
         "heading": {"type": "string", "default": ""},
         "intro": {"type": "string", "default": ""},
+        "themePhoto": {"type":"boolean","default":false},
         "imageId": {"type": "integer", "default": 0}
     },
     "supports": {"html": false, "multiple": false},

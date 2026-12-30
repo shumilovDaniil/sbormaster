@@ -1,0 +1,15 @@
+{
+  "apiVersion": 3,
+  "name": "sbm/faq",
+  "title": "Частые вопросы",
+  "category": "sbm",
+  "icon": "editor-help",
+  "attributes": {
+    "heading": {"type":"string","default":"Часто задаваемые вопросы"},
+    "items": {"type":"array","default":[]}
+  },
+  "supports": {"html":false,"multiple":false},
+  "editorScript":"file:./editor.js",
+  "editorStyle":"file:./editor.css",
+  "render":"file:./render.php"
+}

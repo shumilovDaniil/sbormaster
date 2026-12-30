@@ -103,14 +103,28 @@ function hideGroups() {
    if(panel)panel.hidden=true;
  }
 }
-for(const button of toggles) button.onclick=()=>{
+for(const button of toggles){
  const panel=document.getElementById(button.getAttribute('aria-controls'));
- if(!panel)return;
- const open=panel.hidden;
- hideGroups();
- panel.hidden=!open;
- button.setAttribute('aria-expanded',String(open));
-};
+ const item=button.closest('.nav-item');
+ if(!panel || !item)continue;
+ function expand(open){
+   if(open)hideGroups();
+   panel.hidden=!open;
+   button.setAttribute('aria-expanded',String(open));
+ }
+ item.addEventListener('pointermove',event=>{
+   if(event.pointerType==='mouse' && panel.hidden)expand(true);
+ });
+ item.addEventListener('pointerleave',event=>{
+   if(event.pointerType==='mouse' && !panel.contains(document.activeElement) && !button.matches(':focus-visible'))expand(false);
+ });
+ item.addEventListener('focusout',event=>{
+   if(!item.contains(event.relatedTarget))expand(false);
+ });
+ button.addEventListener('click',event=>{
+   if(event.pointerType!=='mouse' || event.detail===0)expand(panel.hidden);
+ });
+}
 function hideMenu(){
  hideGroups();
  menu?.setAttribute('aria-expanded','false');
