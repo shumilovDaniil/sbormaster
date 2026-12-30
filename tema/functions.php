@@ -131,3 +131,13 @@ function sb_service_rate($slug){
     $rates=['service-7'=>'kitchen','service-9'=>'closet','service-3'=>'sofa','service-5'=>'room','service-11'=>'wall','service-19'=>'rack'];
     return $rates[$slug]??null;
 }
+require_once __DIR__.'/seo.php';
+
+add_action('wp_enqueue_scripts',function(){
+    foreach([400=>'regular',500=>'medium',600=>'demi',700=>'bold'] as $weight=>$style){
+        $path='fonts/avenirnextcyr-'.$style.'.woff2';
+        if(!is_file(get_theme_file_path($path)))continue;
+        $url=esc_url_raw(get_theme_file_uri($path));
+        wp_add_inline_style('sb','@font-face{font-family:"Avenir Next Cyr";font-display:swap;font-weight:'.$weight.';src:url("'.$url.'") format("woff2")}');
+    }
+},20);

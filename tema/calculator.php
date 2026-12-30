@@ -49,6 +49,7 @@ $title=$args['heading']??($standalone?'Калькулятор сборки':'Р�
             <input type="hidden" name="request_type" value="estimate">
             <input type="hidden" name="source_id" value="<?=absint(get_queried_object_id())?>">
             <input type="hidden" name="token" value="<?=esc_attr(wp_create_nonce('sb_form'))?>">
+    <input hidden type="text" name="sb_website" autocomplete="off" tabindex="-1" aria-hidden="true">
             <input type="hidden" name="order">
             <input type="hidden" name="message">
             <strong class="visually-hidden">Оформление заявки</strong>

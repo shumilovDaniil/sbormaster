@@ -1,7 +1,7 @@
 <?php
 defined('ABSPATH') || exit;
 
-function sb_pricing(){
+function sb_default_pricing(){
     return [
         'minimum'=>2500, 'travel'=>40,
         'groups'=>['office'=>'Офисная мебель','home'=>'Мебель для дома'],

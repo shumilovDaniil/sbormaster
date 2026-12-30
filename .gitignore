@@ -4,3 +4,4 @@ tema/fonts/*.ttf
 tema/fonts/*.otf
 
 /site-qa-kit/
+tema/fonts/*.woff2

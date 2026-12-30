@@ -8,6 +8,7 @@
         <form class="brief" method="post" enctype="multipart/form-data" action="<?=esc_url(admin_url('admin-ajax.php'))?>">
             <input type="hidden" name="action" value="sb_lead">
             <input type="hidden" name="token" value="<?=esc_attr(wp_create_nonce('sb_form'))?>">
+    <input hidden type="text" name="sb_website" autocomplete="off" tabindex="-1" aria-hidden="true">
             <input type="hidden" name="subject" value="<?=$faq?'Вопрос':'Заявка на сборку'?>">
             <input type="hidden" name="source_id" value="<?=absint(get_queried_object_id())?>">
             <input name="name" autocomplete="name" maxlength="80" placeholder="Имя" aria-label="Имя" required>

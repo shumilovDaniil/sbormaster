@@ -13,6 +13,7 @@ function sb_request_field($key,$max,$multiline=false){
 }
 
 function sb_lead(){
+    if(!empty($_POST['sb_website']))wp_send_json_error('Проверьте поля формы',400);
     if(!check_ajax_referer('sb_form','token',false))wp_send_json_error('Обновите страницу и повторите отправку',403);
     $types=['callback'=>'Заявка','job'=>'Анкета','partner'=>'Предложение','estimate'=>'Расчёт'];
     $type=sb_request_field('request_type',16)?:'callback';
@@ -73,9 +74,10 @@ function sb_lead(){
     set_transient($key,1,60);
     // The private post is the source of truth even when the mail transport fails.
     try {
-        $recipient=get_option('admin_email');
+        $accepted=false;
+        $recipient=(get_option('sb_rates',[])['email']??'')?:get_option('admin_email');
         if(is_email($recipient)){
-            wp_mail(
+            $accepted=wp_mail(
                 $recipient,
                 '[SBORMASTER] '.$types[$type],
                 wp_strip_all_tags(implode("\n",$lines)),
@@ -86,6 +88,8 @@ function sb_lead(){
         // Do not expose personal data or transport details in the AJAX response.
         error_log('SBORMASTER: mail transport failed for lead '.(int)$id);
     }
+    update_post_meta($id,'_sb_mail',$accepted?'accepted':'failed');
+    sb_notify_chat($id);
     wp_send_json_success($type==='partner'?'Предложение принято':($type==='job'?'Анкета принята':'Заявка принята'));
 }
 add_action('wp_ajax_nopriv_sb_lead','sb_lead');

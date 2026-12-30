@@ -15,8 +15,13 @@ function sb_home_values(){
 function sb_home_image($key,$alt='',$class='',$home=null){
     $id=($home??sb_home_values())[$key];
     $attrs=['class'=>$class,'alt'=>$alt,'loading'=>$key==='master'?'eager':'lazy'];
+    if($key==='master')$attrs['fetchpriority']='high';
     if(!$alt && !$class)unset($attrs['alt']);
     $image=$id ? wp_get_attachment_image($id,'large',false,$attrs) : '';
+    if(!$image && $key==='master'){
+        printf('<img src="%s" width="1305" height="1600" fetchpriority="high" alt="%s" class="%s">',sb_photo($key),esc_attr($alt),esc_attr($class));
+        return;
+    }
     echo $image ?: sprintf('<img src="%s" loading="%s" alt="%s" class="%s">',sb_photo($key),$attrs['loading'],esc_attr($alt),esc_attr($class));
 }
 add_action('admin_init',function(){

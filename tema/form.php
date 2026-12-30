@@ -8,6 +8,7 @@ $label=$job?'Отправить анкету':($partner?'Отправить пр
 <form class="lead-form <?= $extended?'lead-form--wide':'' ?>" action="<?=esc_url(admin_url('admin-ajax.php'))?>" method="post">
     <input type="hidden" name="action" value="sb_lead">
     <input type="hidden" name="token" value="<?=esc_attr(wp_create_nonce('sb_form'))?>">
+    <input hidden type="text" name="sb_website" autocomplete="off" tabindex="-1" aria-hidden="true">
     <input type="hidden" name="request_type" value="<?=esc_attr($type)?>">
     <input type="hidden" name="source_id" value="<?=absint(get_queried_object_id())?>">
     <?php if($extended):?>

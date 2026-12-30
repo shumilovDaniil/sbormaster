@@ -10,7 +10,7 @@ get_template_part('parts/price-list',null,[
     'more'=>$p[7],
     'install'=>$p[8],
     'connect'=>$p[9],
-    'minimum'=>$p[10]
+    'minimum'=>sprintf('Минимальная стоимость сборки — %d руб',sb_pricing()['minimum'])
 ]);
 get_template_part('inquiry');
 get_template_part('parts/price-notes',null,['heading'=>$p[11],'left'=>$p[12],'right'=>$p[13]]);

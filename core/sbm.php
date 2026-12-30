@@ -18,6 +18,7 @@ function sb_seed(){
  }
 }
 require_once __DIR__.'/pricing.php';
+require_once __DIR__.'/settings.php';
 require_once __DIR__.'/leads.php';
 
 add_action('init', function () {
@@ -64,3 +65,4 @@ add_action('init',function(){
     }
 });
 require_once __DIR__.'/demo-blocks.php';
+require_once __DIR__.'/content-admin.php';
