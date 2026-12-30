@@ -1,5 +1,9 @@
 <?php
 if(is_page('services') && !isset($args['terms']))$args['terms']=sb_service_terms();
+if(is_page('prices') && (!has_blocks() || has_block('sbm/price-list'))){
+    $args['links']=['Мебель'=>'#home-prices','Офисная мебель'=>'#office-prices','Кухня'=>'#extra-5',
+        'Установка техники'=>'#extra-8','Подключение техники'=>'#extra-9'];
+}
 $photo=$args['photo']??'';
 $src=$args['src']??($photo?sb_photo($photo):'');
 $parent=$args['parent']??'';

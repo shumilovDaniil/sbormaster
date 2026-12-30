@@ -17,7 +17,10 @@
                         el('span',null,'Вид мебели и количество')
                     ),
                     el('div',null,
-                        el('strong',null,'Предварительная стоимость'),
+                        el(RichText,{tagName:'strong',value:attributes.totalLabel,allowedFormats:[],
+                            placeholder:'Название итога',onChange:totalLabel=>setAttributes({totalLabel})}),
+                        el(RichText,{tagName:'p',value:attributes.nextLabel,allowedFormats:[],
+                            placeholder:'Текст кнопки',onChange:nextLabel=>setAttributes({nextLabel})}),
                         el('p',null,'Расчёт по действующим тарифам и отправка заявки доступны на сайте.')
                     )
                 )

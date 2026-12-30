@@ -1,0 +1,27 @@
+{
+  "apiVersion": 3,
+  "name": "sbm/price-notes",
+  "title": "Пояснения к ценам",
+  "category": "sbm",
+  "icon": "text",
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "default": "Как рассчитывается стоимость?"
+    },
+    "left": {
+      "type": "string",
+      "default": ""
+    },
+    "right": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false,
+    "multiple": true
+  },
+  "editorScript": "sbm-page-editor",
+  "render": "file:./render.php"
+}

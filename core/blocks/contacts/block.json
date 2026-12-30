@@ -1,0 +1,43 @@
+{
+  "apiVersion": 3,
+  "name": "sbm/contacts",
+  "title": "Контакты компании",
+  "category": "sbm",
+  "icon": "location",
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "default": "Контакты"
+    },
+    "intro": {
+      "type": "string",
+      "default": ""
+    },
+    "address": {
+      "type": "string",
+      "default": "Адрес"
+    },
+    "phone": {
+      "type": "string",
+      "default": "Телефон"
+    },
+    "email": {
+      "type": "string",
+      "default": "Почта"
+    },
+    "social": {
+      "type": "string",
+      "default": "Связаться с нами"
+    },
+    "button": {
+      "type": "string",
+      "default": "Заказать звонок"
+    }
+  },
+  "supports": {
+    "html": false,
+    "multiple": false
+  },
+  "editorScript": "sbm-page-editor",
+  "render": "file:./render.php"
+}

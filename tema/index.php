@@ -7,6 +7,14 @@ if(have_posts()){
     $section_sizes=['about'=>25,'partners'=>2,'warranty'=>7,'offers'=>5,'policy'=>37,'jobs'=>14,'contacts'=>11,'prices'=>14];
     if(is_front_page()){
         get_template_part('landing');
+    }elseif((is_page('contacts') && has_block('sbm/contacts')) ||
+        (is_page('prices') && has_block('sbm/price-list')) ||
+        (is_page('calculator') && has_block('sbm/calculator') && !has_block('sbm/banner'))){
+        if(is_page('calculator') && !array_filter(parse_blocks(get_the_content()),static fn($b)=>
+            $b['blockName']==='sbm/calculator' && !empty($b['attrs']['standalone']))){
+            get_template_part('parts/banner',null,['title'=>get_the_title(),'compact'=>true]);
+        }
+        the_content();
     }elseif(is_page() && has_block('sbm/banner') && !is_page(['services','portfolio'])){
         the_content();
         if(is_page('calculator') && !has_block('sbm/calculator')){
@@ -33,9 +41,6 @@ if(have_posts()){
         get_template_part('parts/service');
     }elseif(is_singular('project')){
         get_template_part('detail');
-    }elseif(is_page('calculator') && has_block('sbm/calculator')){
-        get_template_part('parts/banner',null,['title'=>get_the_title(),'compact'=>true]);
-        the_content();
     }elseif(is_page('calculator')){
         get_template_part('calculator');
     }else{

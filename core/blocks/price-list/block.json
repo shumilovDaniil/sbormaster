@@ -1,0 +1,59 @@
+{
+  "apiVersion": 3,
+  "name": "sbm/price-list",
+  "title": "Прайс на сборку",
+  "category": "sbm",
+  "icon": "list-view",
+  "attributes": {
+    "home": {
+      "type": "string",
+      "default": "Цены на сборку мебели"
+    },
+    "office": {
+      "type": "string",
+      "default": "Цены на сборку офисной мебели"
+    },
+    "preparation": {
+      "type": "string",
+      "default": "Заказчику необходимо подготовить место для сборки мебели"
+    },
+    "promo": {
+      "type": "string",
+      "default": "У вас крупный проект?"
+    },
+    "description": {
+      "type": "string",
+      "default": "Вызовите нашего бесплатного оценщика, который поможет рассчитать стоимость для вашего проекта."
+    },
+    "button": {
+      "type": "string",
+      "default": "Заказать оценку"
+    },
+    "kitchen": {
+      "type": "string",
+      "default": "Дополнительные работы при монтаже кухни"
+    },
+    "warranty": {
+      "type": "string",
+      "default": "1 год гарантии на все виды работ"
+    },
+    "more": {
+      "type": "string",
+      "default": "Подробнее"
+    },
+    "install": {
+      "type": "string",
+      "default": "Установка бытовой техники"
+    },
+    "connect": {
+      "type": "string",
+      "default": "Подключение бытовой техники"
+    }
+  },
+  "supports": {
+    "html": false,
+    "multiple": false
+  },
+  "editorScript": "sbm-page-editor",
+  "render": "file:./render.php"
+}

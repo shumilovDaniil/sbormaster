@@ -57,5 +57,10 @@ add_action('init',function(){
     register_block_type(__DIR__.'/blocks/home');
     register_block_type(__DIR__.'/blocks/section');
     register_block_type(__DIR__.'/blocks/faq');
+    wp_register_script('sbm-page-editor',plugins_url('blocks/page-editor.js',__FILE__),
+        ['wp-blocks','wp-element','wp-block-editor','wp-components'],filemtime(__DIR__.'/blocks/page-editor.js'),true);
+    foreach(['price-list','price-notes','inquiry','contacts'] as $name){
+        register_block_type(__DIR__.'/blocks/'.$name);
+    }
 });
 require_once __DIR__.'/demo-blocks.php';

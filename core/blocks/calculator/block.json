@@ -6,6 +6,9 @@
     "icon": "calculator",
     "description": "Расчёт стоимости сборки мебели и выезда с отправкой заявки.",
     "attributes": {
+        "standalone": {"type":"boolean","default":false},
+        "nextLabel": {"type":"string","default":"Перейти к оформлению"},
+        "totalLabel": {"type":"string","default":"Предварительная стоимость"},
         "heading": {"type": "string", "default": "Рассчитайте стоимость сборки"}
     },
     "supports": {"html": false},

@@ -2,8 +2,8 @@
 <section class="inquiry inquiry--brief">
     <div class="wrap">
         <div>
-            <h2><?=$faq?'Остались вопросы?':'Оставить заявку на сборку мебели'?></h2>
-            <p><?=$faq?'Ответим на вопросы, посчитаем сборку, уточним детали и оформим заявку':'Мы предлагаем собрать вашу мебель качественно и в срок. Компания SborMaster — ваш надежный партнер!'?></p>
+            <h2><?=esc_html($args['heading']??($faq?'Остались вопросы?':'Оставить заявку на сборку мебели'))?></h2>
+            <p><?=esc_html($args['intro']??($faq?'Ответим на вопросы, посчитаем сборку, уточним детали и оформим заявку':'Мы предлагаем собрать вашу мебель качественно и в срок. Компания SborMaster — ваш надежный партнер!'))?></p>
         </div>
         <form class="brief" method="post" enctype="multipart/form-data" action="<?=esc_url(admin_url('admin-ajax.php'))?>">
             <input type="hidden" name="action" value="sb_lead">
@@ -15,7 +15,7 @@
             <textarea name="message" maxlength="1500" placeholder="<?=$faq?'Интересующий вопрос':'Описание объема работ, сроки и пожелания'?>" aria-label="Сообщение" <?=$faq?'required':''?>></textarea>
             <?php if(!$faq)get_template_part('parts/upload');?>
             <div class="brief__send">
-                <button type="submit"><?=$faq?'Задать вопрос':'Отправить заявку'?></button>
+                <button type="submit"><?=esc_html($args['button']??($faq?'Задать вопрос':'Отправить заявку'))?></button>
                 <label class="agreement"><input type="checkbox" name="agree" required> Соглашаюсь с условиями <a href="<?=sb_url('policy')?>">Пользовательского соглашения</a></label>
             </div>
             <output role="status"></output>

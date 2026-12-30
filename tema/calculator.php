@@ -1,6 +1,6 @@
 <?php
 $rates=sb_pricing();
-$standalone=is_page('calculator') && !isset($args['heading']);
+$standalone=is_page('calculator') && (!isset($args['heading']) || !empty($args['standalone']));
 $title=$args['heading']??($standalone?'Калькулятор сборки':'Рассчитайте сборку за 1 минуту');
 
 ?>
@@ -60,11 +60,11 @@ $title=$args['heading']??($standalone?'Калькулятор сборки':'Р�
             <output role="status"></output>
         </form>
         <aside>
-            <strong>Предварительная стоимость</strong>
+            <strong><?=esc_html(wp_strip_all_tags($args['totalLabel']??'Предварительная стоимость'))?></strong>
             <div data-breakdown></div>
             <p class="minimum">Минимум за сборку — <?=intval($rates['minimum'])?> ₽</p>
             <output data-total aria-live="polite"></output>
-            <button type="button" data-next>Перейти к оформлению</button>
+            <button type="button" data-next><?=esc_html(wp_strip_all_tags($args['nextLabel']??'Перейти к оформлению'))?></button>
         </aside>
     </div>
 </section></div>

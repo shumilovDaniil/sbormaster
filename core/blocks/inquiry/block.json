@@ -1,0 +1,27 @@
+{
+  "apiVersion": 3,
+  "name": "sbm/inquiry",
+  "title": "Форма заявки",
+  "category": "sbm",
+  "icon": "email",
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "default": "Оставить заявку на сборку мебели"
+    },
+    "intro": {
+      "type": "string",
+      "default": "Мы предлагаем собрать вашу мебель качественно и в срок. Компания SborMaster — ваш надежный партнер!"
+    },
+    "button": {
+      "type": "string",
+      "default": "Отправить заявку"
+    }
+  },
+  "supports": {
+    "html": false,
+    "multiple": true
+  },
+  "editorScript": "sbm-page-editor",
+  "render": "file:./render.php"
+}
