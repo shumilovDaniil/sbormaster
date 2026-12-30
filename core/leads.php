@@ -71,6 +71,21 @@ function sb_lead(){
         wp_send_json_error('Заявка принята, но файл не сохранён. Свяжитесь с менеджером.',500);
     }
     set_transient($key,1,60);
+    // The private post is the source of truth even when the mail transport fails.
+    try {
+        $recipient=get_option('admin_email');
+        if(is_email($recipient)){
+            wp_mail(
+                $recipient,
+                '[SBORMASTER] '.$types[$type],
+                wp_strip_all_tags(implode("\n",$lines)),
+                ['Content-Type: text/plain; charset=UTF-8']
+            );
+        }
+    } catch (Throwable $error) {
+        // Do not expose personal data or transport details in the AJAX response.
+        error_log('SBORMASTER: mail transport failed for lead '.(int)$id);
+    }
     wp_send_json_success($type==='partner'?'Предложение принято':($type==='job'?'Анкета принята':'Заявка принята'));
 }
 add_action('wp_ajax_nopriv_sb_lead','sb_lead');

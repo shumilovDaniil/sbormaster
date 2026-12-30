@@ -2,7 +2,10 @@
 add_action('after_setup_theme',function(){add_theme_support('title-tag');add_theme_support('post-thumbnails');register_nav_menu('main','Главное меню');});
 add_action('wp_enqueue_scripts',function(){wp_enqueue_style('sb',get_stylesheet_uri(),[],filemtime(get_theme_file_path('style.css')));wp_enqueue_script('sb',get_theme_file_uri('app.js'),[],filemtime(get_theme_file_path('app.js')),true);});
 function sb_url($slug){return esc_url(get_permalink(get_page_by_path($slug)));}
-function sb_img($name){return esc_url(get_theme_file_uri("img/$name.png"));}
+function sb_img($name){
+    $ext=in_array($name,['master','pic0','pic4'],true)?'webp':'png';
+    return esc_url(get_theme_file_uri("img/$name.$ext"));
+}
 function sb_cards($type, $count=-1, $headings=[]) {
     $items = get_posts([
         'post_type'=>$type, 'numberposts'=>$count,
@@ -33,9 +36,9 @@ function sb_cards($type, $count=-1, $headings=[]) {
             if($name==='Квартира' && $offset===3) get_template_part('parts/catalog-promo',null,['group'=>$id,'moving'=>true]);
             $rate=sb_service_rate($item->post_name);
             ?>
-            <a data-groups="<?=esc_attr(implode(' ',$groups))?>" href="<?=esc_url(get_permalink($item))?>">
+            <a class="<?=($headings && $item->post_name==='service-22')?'catalog-card--compact':''?>" data-groups="<?=esc_attr(implode(' ',$groups))?>" href="<?=esc_url(get_permalink($item))?>">
                 <?php if($headings):?>
-                    <div class="catalog-photo"><?php sb_cover($item); ?></div>
+                    <div class="catalog-photo"><?php sb_cover($item,false,true); ?></div>
                 <?php else:sb_cover($item);endif;?>
                 <?php if($rate && $headings):?>
                     <small>от <?=number_format(sb_pricing()['items'][$rate][2],0,',',' ')?> ₽</small>
@@ -54,7 +57,7 @@ function sb_cards($type, $count=-1, $headings=[]) {
 function sb_photo($name) {
     return esc_url(get_theme_file_uri("img/site/$name.webp"));
 }
-function sb_cover($item,$detail=false) {
+function sb_cover($item,$detail=false,$catalog=false) {
     $project=$item->post_type==='project';
     if(has_post_thumbnail($item)){
         echo get_the_post_thumbnail($item,'large');
@@ -65,6 +68,7 @@ function sb_cover($item,$detail=false) {
     $images=$gallery ? sb_project_photos($item) : [];
     if(!$gallery){
         $key=$item->post_name.($project?'-0':'');
+        if($catalog && is_file(get_theme_file_path("img/site/card-$key.webp"))) $key="card-$key";
         if(is_file(get_theme_file_path("img/site/$key.webp"))) $images[]=sb_photo($key);
     }
     foreach($images as $i=>$url){

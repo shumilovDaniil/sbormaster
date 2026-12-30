@@ -1,14 +1,18 @@
 const modal=document.querySelector('dialog');
-document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
+const closeModal=modal?.querySelector('.close');
+if(modal){
  const field=modal.querySelector('[name=subject]');
- field.value=b.dataset.question||field.defaultValue;
- modal.querySelector('output').textContent='';
-
- modal.showModal();
-});
-modal.querySelector('.close').onclick=()=>modal.close();
+ const output=modal.querySelector('output');
+ document.querySelectorAll('[data-open]').forEach(button=>button.onclick=()=>{
+   if(field)field.value=button.dataset.question||field.defaultValue;
+   if(output)output.textContent='';
+   modal.showModal();
+ });
+ closeModal?.addEventListener('click',()=>modal.close());
+}
 const menu=document.querySelector('#toggle');
-menu.onclick=()=>menu.setAttribute('aria-expanded',document.querySelector('#links').classList.toggle('show'));
+const links=document.querySelector('#links');
+if(menu && links)menu.onclick=()=>menu.setAttribute('aria-expanded',links.classList.toggle('show'));
 document.querySelectorAll('form[action*="admin-ajax"]').forEach(f=>f.onsubmit=async e=>{
  e.preventDefault();
  const b=f.querySelector('button[type=submit]'),o=f.querySelector('output');
@@ -44,7 +48,8 @@ function filterServices(group) {
     }
     document.querySelectorAll('.catalog .cards h2').forEach(title=>title.hidden=group!=='all'&&title.dataset.categoryId!==group);
     filters.forEach(button => button.setAttribute('aria-pressed', button.dataset.group === group));
-    document.querySelector('#matches').textContent = 'Найдено услуг — ' + count;
+    const matches=document.querySelector('#matches');
+    if(matches)matches.textContent = 'Найдено услуг — ' + count;
 }
 if (filters.length) {
     const narrow=matchMedia('(max-width:580px)');
@@ -94,11 +99,13 @@ const toggles = document.querySelectorAll('.expand');
 function hideGroups() {
  for (const button of toggles) {
    button.setAttribute('aria-expanded','false');
-   document.getElementById(button.getAttribute('aria-controls')).hidden=true;
+   const panel=document.getElementById(button.getAttribute('aria-controls'));
+   if(panel)panel.hidden=true;
  }
 }
 for(const button of toggles) button.onclick=()=>{
  const panel=document.getElementById(button.getAttribute('aria-controls'));
+ if(!panel)return;
  const open=panel.hidden;
  hideGroups();
  panel.hidden=!open;
@@ -106,14 +113,14 @@ for(const button of toggles) button.onclick=()=>{
 };
 function hideMenu(){
  hideGroups();
- menu.setAttribute('aria-expanded','false');
- document.getElementById('links').classList.remove('show');
+ menu?.setAttribute('aria-expanded','false');
+ links?.classList.remove('show');
 }
 document.addEventListener('keydown',e=>{
  if(e.key!=='Escape')return;
  const active=document.querySelector('.expand[aria-expanded=true]');
  if(active){hideGroups();active.focus()}
- else if(menu.getAttribute('aria-expanded')==='true'){hideMenu();menu.focus()}
+ else if(menu?.getAttribute('aria-expanded')==='true'){hideMenu();menu.focus()}
 });
 document.addEventListener('click',e=>{
  if(!e.target.closest('#links,#toggle'))hideMenu();

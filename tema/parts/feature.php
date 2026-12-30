@@ -7,7 +7,14 @@ get_template_part('parts/banner',null,$args+['overlap'=>true,'parent'=>$kind==='
     <div class="wrap">
         <div class="feature__row">
             <div class="feature__image">
-                <img src="<?=sb_photo($kind)?>" alt="">
+                <?php if($kind==='partners'):?>
+                    <picture>
+                        <source media="(max-width:580px)" srcset="<?=sb_photo('partners-mobile')?>">
+                        <img src="<?=sb_photo('partners')?>" alt="">
+                    </picture>
+                <?php else:?>
+                    <img src="<?=sb_photo($kind)?>" alt="">
+                <?php endif;?>
                 <?php if($kind==='warranty'):?><img class="seal" src="<?=sb_photo('seal')?>" alt=""><?php endif;?>
             </div>
             <?php if($kind==='offers'):?>
